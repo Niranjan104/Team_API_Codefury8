@@ -6,23 +6,49 @@ body {
     font-family: Arial, sans-serif;
     overflow: hidden;
 }
-
+/* Sliding background styles */
 .background-container {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     z-index: -1;
-    /* Use a relative path for Flask static files */
-    background: url('../images/baground.png') no-repeat center center/cover;
-    filter: blur(2px); /* Softens the background to focus on the form */
+    overflow: hidden;
 }
 
+.bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.bg-slide.active {
+    opacity: 1;
+}
+
+.bg-slide.bg1 {
+    background-image: url('../images/baground.png');
+}
+.bg-slide.bg2 {
+    background-image: url('../images/logo.png');
+}
+/* Add more as needed:
+.bg-slide.bg3 {
+    background-image: url('../images/bg3.jpg');
+}
+*/
+
 .header {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.7); /* Dull white background */
     backdrop-filter: blur(8px);
-    color: white;
+    color: #222;
     padding: 15px 0;
     text-align: center;
     position: relative;
@@ -37,8 +63,8 @@ body {
 }
 
 .logo {
-    height: 45px;
-    width: 45px;
+    height: 64px;
+    width: 64px;
     margin-right: 15px;
 }
 
@@ -48,48 +74,103 @@ body {
     align-items: center;
 }
 
-.centered-title {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 400;
+.centered-title,
+.tagline {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
     letter-spacing: 1px;
+    color: #222;
+    text-shadow: none;
+}
+
+.centered-title {
+    font-size: 28px;
+    margin: 0;
     text-transform: uppercase;
 }
 
 .tagline {
-    color: #E67E22;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 16px;
     margin-top: 4px;
-    text-shadow: 1px 1px 2px #000;
+    color: #E67E22;
+    text-shadow: none;
 }
 
 .login-section {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    min-height: 75vh;
     display: flex;
-    justify-content: flex-end;
-    align-items: center;
+    justify-content: flex-end; /* Already present, keeps content to the right */
+    align-items: flex;     /* Aligns content to the bottom right */
     padding: 20px;
     z-index: 1;
+}
+
+.login-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    margin-left: 40px;
+    margin-right: 40px;
+    color: #fff;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    text-shadow: 2px 2px 8px rgba(0,0,0,1); /* Improves readability */
+}
+
+.login-info h2 {
+    font-size: 64px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
+
+.login-info p {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 0;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    display: block;
 }
 
 .login-form {
     flex-direction: column;
     gap: 20px;
     min-width: 300px;
-    margin-right: 15%;
+    margin-right: 50px; /* Small gap from right edge */
+    margin-bottom: 0; /* Optional: remove bottom margin if present */
     background: rgba(255, 255, 255, 0.9);
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 18px; /* Increased font size */
+}
+
+.login-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 0px; /* Reduced gap */
+    margin-bottom: 10px;
+}
+
+.login-logo {
+    height: 50px;
+    width: 50px;
+    margin-right: 10px; /* Move logo a bit left */
 }
 
 .login-form h1 {
     margin: 0;
     font-size: 24px;
     color: #000;
+    text-align: center;
 }
 
 .welcome-text {
@@ -207,11 +288,163 @@ body {
     font-size: 12px;
 }
 
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    overflow: auto;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 32px 24px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(31,38,135,0.37);
+    position: relative;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+.close-modal {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.modal-content h1 {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.modal-content .welcome-text {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* OTP Modal Styles */
+#otp-modal.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    overflow: auto;
+    background: rgba(0,0,0,0.5);
+}
+
+#otp-modal .modal-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+    margin: 5% auto;
+    position: relative;
+}
+
+#otp-modal .illustration {
+    width: 150px;
+    margin-bottom: 1rem;
+}
+
+#otp-modal h1 {
+    font-size: 24px;
+    margin-bottom: 1rem;
+}
+
+#otp-modal p {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.code-inputs {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.code-inputs input {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #f0f0f0;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.verify-btn {
+    background: #40E0D0;
+    color: black;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.verify-btn:hover {
+    background: #3CC8BA;
+}
+
+.cancel-btn a {
+    color: #333;
+    text-decoration: none;
+}
+
+.cancel-btn:hover {
+    color: #333;
+    text-decoration: none;
+}
+
+#otp-modal .close-modal {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    z-index: 10;
+}
+
 @media (max-width: 768px) {
     .login-section {
+        flex-direction: column;
         justify-content: center;
+        align-items: center;
     }
-    
+    .login-info {
+        margin: 0 0 24px 0;
+        align-items: center;
+        text-align: center;
+    }
+    .login-info h2 {
+        font-size: 40px;
+    }
+    .login-info p {
+        font-size: 22px;
+    }
     .login-form {
         margin-right: 0;
         width: 85%;

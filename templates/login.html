@@ -8,7 +8,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 <body>
-    <div class="background-container"></div>
+    <div class="background-container">
+        <div class="bg-slide bg1 active"></div>
+        <div class="bg-slide bg2"></div>
+        <!-- Add more images as needed, e.g.: -->
+        <!-- <div class="bg-slide bg3"></div> -->
+    </div>
     <div class="header">
         <div class="header-content">
             <!-- This now correctly links to your logo in the static folder -->
@@ -20,9 +25,16 @@
         </div>
     </div>
     <div class="login-section">
+        <div class="login-info">
+            <h2>Welcome to KalaKriti!</h2>
+            <p>Showcase your art, connect with admirers,<br>and grow your creative journey.</p>
+        </div>
         <div class="login-form">
-            <h1>ARTISAN LOGIN</h1>
-            <p class="welcome-text">Hi, Welcome back to the gallery!</p>
+            <div class="login-title-row">
+                <img class="login-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="KalaKriti Logo">
+                <h1>KALAKRITI LOGIN</h1>
+            </div>
+            <p class="welcome-text">Hi, Welcome back to Art world!</p>
 
             <!-- This block will display error messages from your Flask app -->
             {% with messages = get_flashed_messages(with_categories=true) %}
@@ -36,7 +48,7 @@
             {% endwith %}
 
             <!-- The form action and links now point to your Flask routes -->
-            <form method="post" action="{{ url_for('login') }}">
+            <form method="post" action="{{ url_for('login') }}" id="login-form">
                 <div class="form-group">
                     <label>Email:</label>
                     <input type="email" name="email" placeholder="Enter your email" required />
@@ -54,15 +66,142 @@
                     </label>
                     <a href="{{ url_for('forgot_password') }}" class="forgot-password">Forgot Password?</a>
                 </div>
-                <button type="submit" class="login-button">LOGIN</button>
+                <button type="submit" class="login-button" id="login-btn">LOGIN</button>
             </form>
             <p class="signup-link">
-                New to the Gallery? <a href="{{ url_for('register') }}">Sign up</a>
+                New to KalaKriti? <a href="#" id="open-register-modal">Sign up</a>
             </p>
         </div>
     </div>
     <div class="footer">
         <p>&copy; 2025 KalaKriti Showcase. All rights reserved.</p>
     </div>
+
+    <!-- Registration Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-register-modal">&times;</span>
+            <h1>Create Your Account</h1>
+            <p class="welcome-text">Join the KalaKriti community.</p>
+            <form method="post" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label>I am a:</label>
+                    <select name="role" required>
+                        <option value="buyer">Buyer</option>
+                        <option value="artist">Artist</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-button">REGISTER</button>
+            </form>
+            <p class="signup-link">
+                Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div id="otp-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal" id="close-otp-modal">&times;</span>
+            <img src="https://i.pinimg.com/736x/4c/d6/49/4cd64904608bbc192a6796bede2fe27a.jpg" alt="Verification illustration" style="width: 150px; margin-bottom: 1rem;">
+            <h1 style="font-size: 24px; margin-bottom: 1rem;">Please Verify Account</h1>
+            <p style="color: #666; margin-bottom: 2rem;">Please enter the code we sent to your email address to verify your account</p>
+            <form id="otp-form" method="post" action="{{ url_for('verify_otp') }}">
+                <div class="code-inputs" style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 2rem;">
+                    <input type="text" name="otp1" class="otp-input" maxlength="1" pattern="[0-9]" required data-next="otp2">
+                    <input type="text" name="otp2" class="otp-input" maxlength="1" pattern="[0-9]" required data-prev="otp1" data-next="otp3">
+                    <input type="text" name="otp3" class="otp-input" maxlength="1" pattern="[0-9]" required data-prev="otp2" data-next="otp4">
+                    <input type="text" name="otp4" class="otp-input" maxlength="1" pattern="[0-9]" required data-prev="otp3" data-next="otp5">
+                    <input type="text" name="otp5" class="otp-input" maxlength="1" pattern="[0-9]" required data-prev="otp4" data-next="otp6">
+                    <input type="text" name="otp6" class="otp-input" maxlength="1" pattern="[0-9]" required data-prev="otp5">
+                </div>
+                <button type="submit" class="verify-btn">Verify and Continue</button>
+                <p class="cancel-btn"><a href="{{ url_for('login') }}">Cancel</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sliding background JS
+        const slides = document.querySelectorAll('.bg-slide');
+        let current = 0;
+        setInterval(() => {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        }, 3000); // Change every 4 seconds
+
+        // Modal logic
+        document.getElementById('open-register-modal').onclick = function() {
+            document.getElementById('register-modal').style.display = 'block';
+        };
+        document.getElementById('close-register-modal').onclick = function() {
+            document.getElementById('register-modal').style.display = 'none';
+        };
+        window.onclick = function(event) {
+            var modal = document.getElementById('register-modal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        };
+
+        // OTP Modal logic
+        function showOtpModal() {
+            document.getElementById('otp-modal').style.display = 'block';
+        }
+        document.getElementById('close-otp-modal').onclick = function() {
+            document.getElementById('otp-modal').style.display = 'none';
+        };
+        window.onclick = function(event) {
+            var otpModal = document.getElementById('otp-modal');
+            if (event.target == otpModal) {
+                otpModal.style.display = "none";
+            }
+            var modal = document.getElementById('register-modal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        };
+
+        // Automatic Navigation Between OTP Fields
+        document.addEventListener('DOMContentLoaded', () => {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            otpInputs.forEach((input) => {
+                input.addEventListener('input', (e) => {
+                    if (e.target.value.length === 1) {
+                        const nextInputName = input.getAttribute('data-next');
+                        if (nextInputName) {
+                            document.querySelector(`[name="${nextInputName}"]`).focus();
+                        }
+                    }
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && e.target.value.length === 0) {
+                        const prevInputName = input.getAttribute('data-prev');
+                        if (prevInputName) {
+                            document.querySelector(`[name="${prevInputName}"]`).focus();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    {% if show_otp_modal %}
+    <script>
+        showOtpModal();
+    </script>
+    {% endif %}
 </body>
 </html>

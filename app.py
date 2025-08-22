@@ -23,7 +23,7 @@ db.init_app(app)
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'skilledinfo07@gmail.com'
+app.config['MAIL_USERNAME'] = 'skilledinfo07'
 app.config['MAIL_PASSWORD'] = 'uakd lscv ayxw tgdk'
 app.config['MAIL_DEFAULT_SENDER'] = 'skilledinfo07@gmail.com'
 mail = Mail(app)
@@ -42,8 +42,10 @@ def send_otp(email, otp):
 
 def send_otp_async(email, otp):
     """Sends OTP in a background thread."""
-    with app.app_context():
-        Thread(target=send_otp, args=(email, otp)).start()
+    def send():
+        with app.app_context():
+            send_otp(email, otp)
+    Thread(target=send).start()
 
 def login_required(f):
     """Decorator to ensure a user is logged in."""
@@ -58,23 +60,32 @@ def login_required(f):
 # --- Routes ---
 
 @app.route('/')
+@login_required
 def home():
-    return render_template('login.html')
+    # A non-admin user must be OTP-verified to see the home page.
+    if session.get('role') != 'admin' and not session.get('verified'):
+        flash("Please complete the OTP verification to continue.", "warning")
+        return render_template('login.html', show_otp_modal=True)
+
+    return render_template('home.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    if 'email' in session:
+        return redirect(url_for('home'))
+
     if request.method == 'POST':
         username = request.form['username']
         email = request.form['email']
         password = request.form['password']
-        role = request.form['role']  # 'artist' or 'buyer'
+        role = request.form['role']
 
+        # Check if user already exists
         if User.query.filter((User.email == email) | (User.username == username)).first():
             flash("Email or username already exists.", "danger")
-            return redirect(url_for('register'))
+            return redirect(url_for('login'))  # Redirect to login page to show modal again
 
         hashed_password = generate_password_hash(password)
-        # --- CHANGED: 'studio_name' removed from User creation ---
         new_user = User(
             username=username,
             email=email,
@@ -84,62 +95,60 @@ def register():
         db.session.add(new_user)
         db.session.commit()
         flash("Registration successful! Please log in.", "success")
-        return redirect(url_for('login'))
+        return redirect(url_for('login'))  # Always redirect to login after registration
 
     return render_template('register.html')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+    if 'email' in session:
+        return redirect(url_for('home'))
+
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
         user = User.query.filter_by(email=email).first()
 
-        if user and check_password_hash(user.password, password):
-            # Approval logic for artists (can be expanded later)
-            if user.role == "artist" and user.status != "approved":
-                flash("Your artist account is pending approval by an admin.", "warning")
-                return redirect(url_for('login'))
+        if not user:
+            flash('Email not registered. Please sign up!', 'warning')
+            return redirect(url_for('register'))
 
+        if user and check_password_hash(user.password, password):
             session["user_id"] = user.id
             session["role"] = user.role
             session["email"] = email
 
             if user.role == "admin":
-                # You can add an admin dashboard later
                 return redirect(url_for('home')) 
             
-            # All other roles (artist, buyer) require OTP
             otp = generate_otp()
             session['otp'] = otp
-            send_otp_async(email, otp)
-            return redirect(url_for('verify_otp'))
+            try:
+                send_otp_async(email, otp)
+                flash("OTP sent to your email.", "success")
+            except Exception as e:
+                flash(f"Failed to send OTP: {str(e)}", "danger")
+            return render_template('login.html', show_otp_modal=True)
 
         flash('Invalid email or password.', 'danger')
     return render_template('login.html')
 
-@app.route('/verify_otp', methods=['GET', 'POST'])
+@app.route('/verify_otp', methods=['POST'])
 def verify_otp():
     if 'email' not in session:
         return redirect(url_for('login'))
-        
-    if request.method == 'POST':
-        entered_otp = request.form.get('otp', '').strip()
-        if entered_otp == session.get('otp'):
-            session.pop('otp', None)
-            session['verified'] = True
-            flash("Login successful!", "success")
-            
-            # --- CHANGED: Redirect logic simplified ---
-            # You will need to create these dashboard/gallery routes later
-            if session['role'] == 'artist':
-                return "<h1>Welcome Artist!</h1>" # Placeholder for artist_dashboard
-            else:
-                return "<h1>Welcome to the Gallery!</h1>" # Placeholder for gallery
-        else:
-            flash("Invalid OTP, please try again.", "danger")
-            
-    return render_template('verification.html')
+
+    entered_otp = ''.join([request.form.get(f'otp{i}', '') for i in range(1, 7)])
+    if entered_otp == session.get('otp'):
+        session.pop('otp', None)
+        session['verified'] = True
+        flash("Login successful!", "success")
+        # Only allow access to home after OTP is valid
+        return redirect(url_for('home'))
+    else:
+        flash("Invalid OTP, please try again.", "danger")
+        return render_template('login.html', show_otp_modal=True)
+
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
     if request.method == 'POST':
@@ -212,8 +221,7 @@ def logout():
     flash("You have been logged out.", "success")
     return redirect(url_for('login'))
 
-
+with app.app_context():
+    db.create_all()
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
     app.run(debug=True)
