@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Login | KalaKriti</title>
+    <!-- This now correctly links to your CSS file in the static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="background-container"></div>
+    <div class="header">
+        <div class="header-content">
+            <!-- This now correctly links to your logo in the static folder -->
+            <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="KalaKriti Logo">
+            <div class="title-container">
+                <h1 class="centered-title">KalaKriti Showcase</h1>
+                <span class="tagline">Discover. Connect. Cherish.</span>
+            </div>
+        </div>
+    </div>
+    <div class="login-section">
+        <div class="login-form">
+            <h1>ARTISAN LOGIN</h1>
+            <p class="welcome-text">Hi, Welcome back to the gallery!</p>
+
+            <!-- This block will display error messages from your Flask app -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <!-- The form action and links now point to your Flask routes -->
+            <form method="post" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" name="email" placeholder="Enter your email" required />
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="remember-me">
+                        <input type="checkbox" />
+                        Remember me
+                    </label>
+                    <a href="{{ url_for('forgot_password') }}" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-button">LOGIN</button>
+            </form>
+            <p class="signup-link">
+                New to the Gallery? <a href="{{ url_for('register') }}">Sign up</a>
+            </p>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2025 KalaKriti Showcase. All rights reserved.</p>
+    </div>
+</body>
+</html>

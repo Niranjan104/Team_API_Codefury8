@@ -1,0 +1,219 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Use a relative path for Flask static files */
+    background: url('../images/baground.png') no-repeat center center/cover;
+    filter: blur(2px); /* Softens the background to focus on the form */
+}
+
+.header {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    height: 45px;
+    width: 45px;
+    margin-right: 15px;
+}
+
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.centered-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.tagline {
+    color: #E67E22;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 4px;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.login-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+    z-index: 1;
+}
+
+.login-form {
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+    margin-right: 15%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-form h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #000;
+}
+
+.welcome-text {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Style for the flash messages */
+.alert {
+    padding: 10px;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    color: #333;
+    font-size: 16px;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #E67E22;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #333;
+}
+
+.forgot-password {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #E67E22;
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 1rem;
+    background: #E67E22;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-button:hover {
+    background: #D35400;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #555;
+}
+
+.signup-link a {
+    color: #E67E22;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer {
+    background: none;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 2;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .login-section {
+        justify-content: center;
+    }
+    
+    .login-form {
+        margin-right: 0;
+        width: 85%;
+    }
+}
