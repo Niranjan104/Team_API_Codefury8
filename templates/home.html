@@ -3,10 +3,1329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome Home</title>
+    <title>Indian Folk & Tribal Art Gallery</title>
+    <!-- We're using a single style block for simplicity and convenience. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #E57373; /* Muted Red */
+            --secondary-color: #4DB6AC; /* Muted Teal */
+            --accent-color: #FFB74D; /* Warm Orange */
+            --background-color: #F8F5F1; /* Off-white / light beige */
+            --text-color: #2D2D2D; /* Dark Gray */
+            --light-text-color: #6A6A6A; /* Lighter Gray */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Utility classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shadow {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .rounded-xl {
+            border-radius: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #C64242;
+        }
+
+        .btn-secondary {
+            background-color: #D3D3D3;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #BDBDBD;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        header h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        header nav {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        header nav a, header nav button {
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border: none;
+            cursor: pointer;
+        }
+
+        header nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #home-btn { background-color: var(--primary-color); }
+        #home-btn:hover { background-color: #C64242; }
+
+        #artwork-btn { background-color: #55a8a8; }
+        #artwork-btn:hover { background-color: #479292; }
+
+        #artists-btn { background-color: var(--accent-color); }
+        #artists-btn:hover { background-color: #FF9800; }
+
+        #community-btn { background-color: #9c6cc4; }
+        #community-btn:hover { background-color: #8a5bb2; }
+
+        #export-btn { background-color: #64B5F6; }
+        #export-btn:hover { background-color: #42a5f5; }
+
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-icons .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--light-text-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .header-icons .icon:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            margin-top: 6rem;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .banner-carousel {
+            display: flex;
+            transition: transform 0.7s ease-in-out;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            height: 400px;
+            position: relative;
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-text {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .banner-text h2 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: white;
+            transform: scale(1.25);
+        }
+
+        /* Grid Layout for Artworks */
+        .artwork-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .artwork-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .artwork-card:hover {
+            transform: scale(1.05);
+        }
+
+        .artwork-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .artwork-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1rem;
+        }
+
+        .artwork-card:hover .artwork-overlay {
+            opacity: 1;
+        }
+
+        .artwork-overlay h3 {
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .artwork-overlay p {
+            color: #E0E0E0;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 0.25rem;
+        }
+        
+        /* Artist of the Month */
+        .artist-of-month {
+            background-color: white;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .artist-of-month h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .artist-of-month img {
+            width: 6rem;
+            height: 6rem;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        /* Artwork Detail Page */
+        .artwork-detail {
+            margin-top: 6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .artwork-detail-image {
+            width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .artwork-detail-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .artwork-detail-content .artist-link {
+            font-size: 1.25rem;
+            color: var(--light-text-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .artwork-detail-content .artist-link:hover {
+            color: var(--primary-color);
+        }
+
+        .artwork-detail-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .artwork-detail-content .btn {
+            margin-top: 1.5rem;
+        }
+
+        /* Artist List and Detail Pages */
+        .artist-page, .community-page {
+            margin-top: 6rem;
+            padding: 2rem 0;
+        }
+
+        .artist-page h2, .community-page h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .artist-name-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .verified-badge {
+            color: var(--secondary-color);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .artist-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .artist-card:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .artist-card img {
+            width: 6rem;
+            height: 6rem;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .artist-detail {
+            margin-top: 6rem;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .artist-detail-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .artist-detail-header img {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .artist-detail-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* Community Page */
+        .community-page h2 {
+            font-size: 2.5rem;
+        }
+        
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .community-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .community-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .community-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .community-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .post-card {
+            background-color: #F8F8F8;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 0.75rem;
+        }
+        
+        .post-card h4 {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .post-card p {
+            font-size: 0.875rem;
+            color: var(--light-text-color);
+            margin-top: 0.25rem;
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .modal-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light-text-color);
+        }
+
+        .collections-list {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .collection-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: #F0F0F0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .collection-item:hover {
+            background-color: #EAEAEA;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 20rem;
+            height: 25rem;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            padding: 1rem;
+            z-index: 100;
+        }
+        
+        .ai-assistant.open {
+            display: flex;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E0E0E0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-window {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-right: 0.5rem;
+        }
+        
+        .chat-message {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            max-width: 85%;
+        }
+
+        .chat-message.user {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+        }
+        
+        .chat-message.bot {
+            background-color: #E0E0E0;
+            color: var(--text-color);
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid #D3D3D3;
+        }
+
+        .chat-input button {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .guide-checklist li {
+            list-style: none;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .guide-checklist li:before {
+            content: '☐';
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+            color: var(--light-text-color);
+        }
+
+        /* Checkbox functionality (not required, but good UX) */
+        .guide-checklist li.checked:before {
+            content: '✅';
+            color: var(--secondary-color);
+        }
+
+        @media (min-width: 768px) {
+            .artwork-detail {
+                flex-direction: row;
+            }
+            .artist-detail-header {
+                flex-direction: row;
+            }
+            .community-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to the Home Page!</h1>
-    <p>You have successfully logged in.</p>
+
+    <!-- Header -->
+    <header>
+        <h1 id="gallery-title">Artisan Echo</h1>
+        <nav class="hidden md:flex">
+            <button id="home-btn" class="nav-btn">Home</button>
+            <button id="artwork-btn" class="nav-btn">Artwork</button>
+            <button id="artists-btn" class="nav-btn">Artists</button>
+            <button id="community-btn" class="nav-btn">Community</button>
+            <button id="export-btn" class="nav-btn">Export Guide</button>
+        </nav>
+        <div class="header-icons">
+            <select id="language-switcher">
+                <option value="en">EN</option>
+                <option value="es">ES</option>
+                <option value="hi">HI</option>
+            </select>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <button id="ai-assistant-btn" class="btn-primary flex-center p-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        <div id="app-container"></div>
+    </main>
+
+    <!-- Modals -->
+    <div id="collections-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="close-collections-modal">&times;</button>
+            <h3 id="collections-modal-title">My Collections</h3>
+            <div id="collections-modal-content"></div>
+        </div>
+    </div>
+
+    <div id="export-guide-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="close-export-guide-modal">&times;</button>
+            <h3 id="export-guide-title">Export Readiness Guide</h3>
+            <p>Follow these steps to ensure your art is ready for international export.</p>
+            <ul class="guide-checklist" id="export-checklist">
+                <li><input type="checkbox" id="check-1" style="display: none;"> <label for="check-1">Proper Documentation & Provenance</label></li>
+                <li><input type="checkbox" id="check-2" style="display: none;"> <label for="check-2">Secure & Sustainable Packaging</label></li>
+                <li><input type="checkbox" id="check-3" style="display: none;"> <label for="check-3">Quality Control & Finishing</label></li>
+                <li><input type="checkbox" id="check-4" style="display: none;"> <label for="check-4">Compliance with International Regulations</label></li>
+                <li><input type="checkbox" id="check-5" style="display: none;"> <label for="check-5">Accurate Product Descriptions</label></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- AI Assistant -->
+    <div id="ai-assistant-panel" class="ai-assistant">
+        <div class="chat-header">
+            <h4>AI Assistant</h4>
+            <button id="close-ai-btn" class="btn-primary close-modal-btn p-1">&times;</button>
+        </div>
+        <div id="chat-window" class="chat-window"></div>
+        <div class="chat-input">
+            <input type="text" id="chat-input-field" placeholder="Type your message...">
+            <button id="send-chat-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- The JavaScript logic lives here for simplicity -->
+    <script>
+        // --- Data & State Management ---
+        let currentPage = 'home';
+        let selectedArtwork = null;
+        let selectedArtist = null;
+        let language = 'en';
+        let collections = [];
+        let isAIAssistantOpen = false;
+        let chatHistory = [{ role: 'bot', text: "Hello! I'm your AI assistant. How can I help you today? Ask me about any Indian art form!" }];
+
+        // Translations for multilingual support
+        const translations = {
+            en: {
+                gallery: "Artisan Echo", home: "Home", artwork: "Artwork", artists: "Artists", community: "Community", exportGuide: "Export Guide", search: "Search...", discoverArtists: "Discover India's Heritage", exploreArtworks: "Explore Traditional Art", joinCommunity: "Connect with Artisans", exploreArtworksSection: "Featured Artworks", artistOfTheMonth: "Artist of the Month", viewProfile: "View Profile", backToHome: "Back to Home", byArtist: "By", saveToCollection: "Save to Collection", allArtists: "All Artists", artworksBy: "Artworks by", biography: "Biography", shortVideo: "Short Video", socialLinks: "Social Links", supportArtist: "Support This Artist", communityTitle: "Community", communityPlaceholder: "Join the conversation! Share your thoughts on traditional art and connect with artists and enthusiasts.", festivals: "Festivals", events: "Events", discussions: "Discussions", seeAll: "See All", following: "Following", artistSpotlight: "Artist Spotlight", joinNow: "Join Now", seeDetails: "See Details", diwali: "Diwali", diwaliDesc: "Celebrate the festival of lights with folk art", liveWorkshop: "Live Workshop", liveWorkshopDesc: "Learn Warli painting", aiAssistant: "AI Assistant", myCollections: "My Collections", newCollection: "New Collection", collectionName: "Collection Name", create: "Create", cancel: "Cancel", save: "Save", verifiedArtist: "Verified Artist", exportGuideTitle: "Export Readiness Guide", exportGuideIntro: "Follow these steps to ensure your art is ready for international export.", document: "Proper Documentation & Provenance", packaging: "Secure & Sustainable Packaging", quality: "Quality Control & Finishing", compliance: "Compliance with International Regulations", description: "Accurate Product Descriptions"
+            },
+            es: {
+                gallery: "Eco Artesanal", home: "Inicio", artwork: "Obra", artists: "Artistas", community: "Comunidad", exportGuide: "Guía de Exportación", search: "Buscar...", discoverArtists: "Descubre la Herencia de la India", exploreArtworks: "Explora el Arte Tradicional", joinCommunity: "Conecta con Artesanos", exploreArtworksSection: "Obras de Arte Destacadas", artistOfTheMonth: "Artista del Mes", viewProfile: "Ver Perfil", backToHome: "Volver al Inicio", byArtist: "Por", saveToCollection: "Guardar en Colección", allArtists: "Todos los Artistas", artworksBy: "Obras de Arte de", biography: "Biografía", shortVideo: "Video Corto", socialLinks: "Enlaces Sociales", supportArtist: "Apoyar a este Artista", communityTitle: "Comunidad", communityPlaceholder: "¡Únete a la conversación! Comparte tus pensamientos sobre el arte tradicional y conecta con artistas y entusiastas.", festivals: "Festivales", events: "Eventos", discussions: "Discusiones", seeAll: "Ver todo", following: "Siguiendo", artistSpotlight: "Artista Destacado", joinNow: "Únete ahora", seeDetails: "Ver detalles", diwali: "Diwali", diwaliDesc: "Celebra el festival de las luces con arte folclórico", liveWorkshop: "Taller en vivo", liveWorkshopDesc: "Aprende a pintar Warli", aiAssistant: "Asistente de IA", myCollections: "Mis Colecciones", newCollection: "Nara Colección", collectionName: "Nombre de la Colección", create: "Crear", cancel: "Rocambolesco", save: "Guardar", verifiedArtist: "Artista Verificado", exportGuideTitle: "Guía de Preparación para la Exportación", exportGuideIntro: "Sigue estos pasos para asegurarte de que tu arte esté listo para la exportación internacional.", document: "Documentación y Procedencia Adecuadas", packaging: "Embalaje Seguro y Sostenible", quality: "Control de Calidad y Acabado", compliance: "Cumplimiento de las Normativas Internacionales", description: "Descripciones Precisas del Producto"
+            },
+            hi: {
+                gallery: "कारीगर की गूँज", home: "मुख्य पृष्ठ", artwork: "कलाकृति", artists: "कलाकार", community: "समुदाय", exportGuide: "निर्यात मार्गदर्शिका", search: "खोजें...", discoverArtists: "भारत की विरासत खोजें", exploreArtworks: "पारंपरिक कला का अन्वेषण करें", joinCommunity: "कारीगरों से जुड़ें", exploreArtworksSection: "विशेष कलाकृतियाँ", artistOfTheMonth: "महीने का कलाकार", viewProfile: "प्रोफ़ाइल देखें", backToHome: "मुख्य पृष्ठ पर वापस जाएँ", byArtist: "द्वारा", saveToCollection: "संग्रह में सहेजें", allArtists: "सभी कलाकार", artworksBy: "कलाकृतियाँ द्वारा", biography: "जीवनी", shortVideo: "छोटा वीडियो", socialLinks: "सोशल मीडिया लिंक", supportArtist: "इस कलाकार का समर्थन करें", communityTitle: "समुदाय", communityPlaceholder: "चर्चा में शामिल हों! पारंपरिक कला पर अपने विचार साझा करें और कलाकारों और उत्साही लोगों से जुड़ें।", festivals: "त्योहार", events: "आयोजन", discussions: "चर्चाएँ", seeAll: "सभी देखें", following: "अनुसरण कर रहे हैं", artistSpotlight: "कलाकार स्पॉटलाइट", joinNow: "अभी शामिल हों", seeDetails: "विवरण देखें", diwali: "दीपावली", diwaliDesc: "लोक कला के साथ रोशनी का त्योहार मनाएं", liveWorkshop: "लाइव कार्यशाला", liveWorkshopDesc: "वारली पेंटिंग सीखें", aiAssistant: "एआई सहायक", myCollections: "मेरे संग्रह", newCollection: "नया संग्रह", collectionName: "संग्रह का नाम", create: "बनाएँ", cancel: "रद्द करें", save: "सहेजें", verifiedArtist: "सत्यापित कलाकार", exportGuideTitle: "निर्यात तत्परता मार्गदर्शिका", exportGuideIntro: "अंतर्राष्ट्रीय निर्यात के लिए अपनी कला को तैयार करने के लिए इन चरणों का पालन करें।", document: "उचित दस्तावेज़ीकरण और उत्पत्ति", packaging: "सुरक्षित और टिकाऊ पैकेजिंग", quality: "गुणवत्ता नियंत्रण और परिष्करण", compliance: "अंतर्राष्ट्रीय नियमों का अनुपालन", description: "सटीक उत्पाद विवरण"
+            }
+        };
+        
+        const allArtworks = [
+            { id: 1, title: "Warli Painting", artistId: 1, artistName: "Jivya Soma Mashe", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Warli+Painting", description: "White geometric stick-figure motifs on red-ochre backgrounds; social life and rituals.", community: "Warli" },
+            { id: 2, title: "Gond Painting", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/800x600/4DB6AC/EAECEE?text=Gond+Painting", description: "Vivid natural motifs, dots and lines, storytelling of flora-fauna and myths.", community: "Gond" },
+            { id: 3, title: "Madhubani (Mithila)", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art", description: "Dense geometric patterns, mythological themes, hand-painted with natural pigments.", community: "Mithila" },
+            { id: 4, title: "Pattachitra", artistId: 4, artistName: "Raghunath Sahoo", imageUrl: "https://placehold.co/900x600/9575CD/EAECEE?text=Pattachitra", description: "Cloth scroll paintings with intricate mythological narratives.", community: "Odisha" },
+            { id: 5, title: "Pithora Painting", artistId: 5, artistName: "Rathwa/Bhilala community artists", imageUrl: "https://placehold.co/600x800/64B5F6/EAECEE?text=Pithora+Painting", description: "Ritual murals invoking ancestral deities, bold colors and symbolic animals.", community: "Rathwa" },
+            { id: 6, title: "Saura Painting", artistId: 6, artistName: "Manas Das", imageUrl: "https://placehold.co/800x600/FF8A65/EAECEE?text=Saura+Painting", description: "Linear ikons painted for rituals on earthen walls using natural pigments.", community: "Saura" },
+            { id: 7, title: "Sohrai Painting", artistId: 7, artistName: "Tribal women artists (TWAC)", imageUrl: "https://placehold.co/600x900/4FC3F7/EAECEE?text=Sohrai+Painting", description: "Harvest murals with layered red-black-white pigments; fertility motifs.", community: "Sohrai" },
+            { id: 8, title: "Khovar Painting", artistId: 8, artistName: "Tribal women artists", imageUrl: "https://placehold.co/900x600/BA68C8/EAECEE?text=Khovar+Painting", description: "Bridal chamber murals using sgraffito technique; fertility and womb symbols.", community: "Khovar" },
+            { id: 9, title: "Cheriyal Scroll Painting", artistId: 9, artistName: "Cheriyal craft families", imageUrl: "https://placehold.co/600x800/81C784/EAECEE?text=Cheriyal+Art", description: "Narrative scrolls with bold outlines depicting epics and folk tales.", community: "Cheriyal" },
+            { id: 10, title: "Phad Painting", artistId: 10, artistName: "Joshi family", imageUrl: "https://placehold.co/800x600/DCE775/EAECEE?text=Phad+Painting", description: "Long scroll paintings used by itinerant bards to narrate local deities' stories.", community: "Joshi" },
+            { id: 11, title: "Kalamkari", artistId: 11, artistName: "Mullapudi families", imageUrl: "https://placehold.co/600x800/9B59B6/EAECEE?text=Kalamkari", description: "Hand-painted/printed textiles with epic narratives and natural dyes.", community: "Mullapudi" },
+            { id: 12, title: "Rogan Art", artistId: 12, artistName: "Mansukhbhai Khatri", imageUrl: "https://placehold.co/800x600/64B5F6/EAECEE?text=Rogan+Art", description: "Oil-based fabric painting using intricate stylized motifs.", community: "Khatri" },
+            { id: 13, title: "Dokra (Dhokra) Metal Craft", artistId: 13, artistName: "Dokra artisan communities", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Dokra+Craft", description: "Lost-wax metal casting producing rustic tribal figurines and jewelry.", community: "Dokra" },
+            { id: 14, title: "Kondapalli Toys", artistId: 14, artistName: "Kondapalli artisan families", imageUrl: "https://placehold.co/900x600/E57373/EAECEE?text=Kondapalli+Toys", description: "Lightweight painted wooden toys made with traditional methods.", community: "Kondapalli" },
+            { id: 15, title: "Kotpad Weaving", artistId: 15, artistName: "Gobardhan Panika", imageUrl: "https://placehold.co/600x800/81C784/EAECEE?text=Kotpad+Weaving", description: "Natural-dyed handloom weaving with tribal motifs.", community: "Panika" },
+            { id: 16, title: "Bastar Art", artistId: 16, artistName: "Bastar artisan communities", imageUrl: "https://placehold.co/800x600/DCE775/EAECEE?text=Bastar+Art", description: "Metal, wood and terracotta crafts with tribal symbols.", community: "Bastar" },
+            { id: 17, title: "Lambani / Banjara Embroidery", artistId: 17, artistName: "Banjara/Lambani artisans", imageUrl: "https://placehold.co/600x900/BA68C8/EAECEE?text=Lambani+Embroidery", description: "Mirror-work, colorful embroidery used in garments and accessories.", community: "Banjara" },
+            { id: 18, title: "Toda Embroidery", artistId: 18, artistName: "Toda community weavers", imageUrl: "https://placehold.co/900x600/4FC3F7/EAECEE?text=Toda+Embroidery", description: "Exquisite red and white embroidered shawls and linens.", community: "Toda" },
+            { id: 19, title: "Phulkari (folk variant)", artistId: 19, artistName: "Traditional craftswomen", imageUrl: "https://placehold.co/600x800/4DB6AC/EAECEE?text=Phulkari", description: "Intricate floral embroidery traditionally on shawls and dupattas.", community: "Craftswomen" },
+            { id: 20, title: "Chitrakathi", artistId: 20, artistName: "Thakar storytellers", imageUrl: "https://placehold.co/800x600/FF8A65/EAECEE?text=Chitrakathi", description: "Painted narrative panels used for oral storytelling performances.", community: "Thakar" },
+            { id: 21, title: "Patua Art", artistId: 21, artistName: "Patua artists", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Patua+Art", description: "Traditional Bengali scroll paintings depicting mythology and social commentary.", community: "Patua" },
+            { id: 22, title: "Ganjifa Cards", artistId: 22, artistName: "Ganjifa artisans", imageUrl: "https://placehold.co/800x600/FFB74D/EAECEE?text=Ganjifa+Cards", description: "Circular playing cards with intricate paintings of deities and legends.", community: "Ganjifa" },
+            { id: 23, title: "Sanjhi Paper Craft", artistId: 23, artistName: "Sanjhi artists", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Sanjhi+Craft", description: "Intricate paper stencils used for creating beautiful rangoli-like floor patterns.", community: "Sanjhi" },
+            { id: 24, title: "Mata Ni Pachedi", artistId: 24, artistName: "Vaghri community", imageUrl: "https://placehold.co/900x600/81C784/EAECEE?text=Mata+Ni+Pachedi", description: "Cloth painting dedicated to goddesses, painted with black and red natural dyes.", community: "Vaghri" },
+            { id: 25, title: "Lippan Art", artistId: 25, artistName: "Kutch artisans", imageUrl: "https://placehold.co/600x800/64B5F6/EAECEE?text=Lippan+Art", description: "Mud and mirror relief work from the Kutch region.", community: "Kutch" },
+            { id: 26, title: "Sikki Grass Craft", artistId: 26, artistName: "Sikki artisans", imageUrl: "https://placehold.co/800x600/4FC3F7/EAECEE?text=Sikki+Craft", description: "Intricate baskets and figures woven from golden grass.", community: "Sikki" },
+            { id: 27, title: "Kawad Art", artistId: 27, artistName: "Kawad makers", imageUrl: "https://placehold.co/600x900/BA68C8/EAECEE?text=Kawad+Art", description: "Portable wooden shrine with painted doors, used for storytelling.", community: "Kawad" },
+            { id: 28, title: "Miniature Painting", artistId: 28, artistName: "Miniature painters", imageUrl: "https://placehold.co/900x600/9575CD/EAECEE?text=Miniature+Painting", description: "Detailed small-scale paintings, often depicting court life and mythology.", community: "Painters" },
+            { id: 29, title: "Kalighat Painting", artistId: 29, artistName: "Patuas of Kalighat", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Kalighat+Painting", description: "A style of quick, bold watercolor paintings on paper.", community: "Kalighat" },
+            { id: 30, title: "Ganjifa Art", artistId: 30, artistName: "Orissa artisans", imageUrl: "https://placehold.co/800x600/FFB74D/EAECEE?text=Ganjifa+Art", description: "Colorful, hand-painted playing cards from Odisha.", community: "Orissa" },
+            { id: 31, title: "Kalamkari Painting", artistId: 31, artistName: "Kalamkari families", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Kalamkari+Painting", description: "Artistic pen-work on cotton fabric, a blend of art and storytelling.", community: "Kalamkari" },
+            { id: 32, title: "Santhal Painting", artistId: 32, artistName: "Santhal artists", imageUrl: "https://placehold.co/900x600/81C784/EAECEE?text=Santhal+Painting", description: "Traditional tribal art from the Santhal community, depicting village life.", community: "Santhal" },
+            { id: 33, title: "Manjusha Art", artistId: 33, artistName: "Manjusha artists", imageUrl: "https://placehold.co/600x800/64B5F6/EAECEE?text=Manjusha+Art", description: "A unique snake motif-based art style from Bihar.", community: "Manjusha" },
+            { id: 34, title: "Tanjore Painting", artistId: 34, artistName: "Tanjore painters", imageUrl: "https://placehold.co/800x600/4FC3F7/EAECEE?text=Tanjore+Painting", description: "Classical South Indian painting with gold foil and gem work.", community: "Tanjore" },
+            { id: 35, title: "Wada Art", artistId: 35, artistName: "Wada community", imageUrl: "https://placehold.co/600x900/BA68C8/EAECEE?text=Wada+Art", description: "Vibrant and symbolic art forms from the Wada region.", community: "Wada" },
+            { id: 36, title: "Pithora Mural", artistId: 36, artistName: "Pithora artists", imageUrl: "https://placehold.co/900x600/9575CD/EAECEE?text=Pithora+Mural", description: "A ritualistic painting from Gujarat and Madhya Pradesh.", community: "Pithora" },
+            { id: 37, title: "Gond Art", artistId: 37, artistName: "Venkat Raman Singh Shyam", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Gond+Art+Variant", description: "Another beautiful example of Gond art with intricate patterns.", community: "Gond" },
+            { id: 38, title: "Madhubani Painting", artistId: 38, artistName: "Sita Devi", imageUrl: "https://placehold.co/800x600/FFB74D/EAECEE?text=Madhubani+Variant", description: "A detailed Madhubani painting showing a ceremonial scene.", community: "Mithila" },
+            { id: 39, title: "Warli Art", artistId: 39, artistName: "Rajesh Vangad", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Warli+Art+Variant", description: "A modern take on Warli painting with a new color palette.", community: "Warli" },
+            { id: 40, title: "Pattachitra Scroll", artistId: 40, artistName: "Pradip Kumar Mohanty", imageUrl: "https://placehold.co/900x600/81C784/EAECEE?text=Pattachitra+Scroll", description: "A long scroll painting telling a mythological story from Odisha.", community: "Odisha" },
+            { id: 41, title: "Gond Art 2", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/600x800/4DB6AC/EAECEE?text=Gond+Art+2", description: "A second Gond artwork.", community: "Gond" },
+            { id: 42, title: "Gond Art 3", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/800x600/4DB6AC/EAECEE?text=Gond+Art+3", description: "A third Gond artwork.", community: "Gond" },
+            { id: 43, title: "Gond Art 4", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Gond+Art+4", description: "A fourth Gond artwork.", community: "Gond" },
+            { id: 44, title: "Madhubani Painting 2", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art+2", description: "A second Madhubani artwork.", community: "Mithila" },
+            { id: 45, title: "Madhubani Painting 3", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art+3", description: "A third Madhubani artwork.", community: "Mithila" },
+            { id: 46, title: "Madhubani Painting 4", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art+4", description: "A fourth Madhubani artwork.", community: "Mithila" }
+        ];
+
+        // Function to create artists data and determine verified status
+        const createArtistsData = (artworks) => {
+            const artistMap = new Map();
+            artworks.forEach(artwork => {
+                if (!artistMap.has(artwork.artistName)) {
+                    artistMap.set(artwork.artistName, {
+                        id: artwork.artistId,
+                        name: artwork.artistName,
+                        community: artwork.community,
+                        bio: "A talented artisan who contributes to India's rich folk art heritage. Their work is a testament to their skill and tradition.",
+                        profilePic: `https://placehold.co/150x150/1ABC9C/EAECEE?text=${artwork.artistName.split(' ')[0][0]}.${artwork.artistName.split(' ')[1] ? artwork.artistName.split(' ')[1][0] : ''}.`,
+                        videoPoster: `https://placehold.co/640x360/4A4A4A/EAECEE?text=Video+Preview`,
+                        artworkCount: 0,
+                        verified: false
+                    });
+                }
+                const artist = artistMap.get(artwork.artistName);
+                artist.artworkCount++;
+            });
+            
+            const artistsArray = Array.from(artistMap.values());
+            // Check for verified status
+            artistsArray.forEach(artist => {
+                if (artist.artworkCount >= 3) {
+                    artist.verified = true;
+                }
+            });
+            return artistsArray;
+        };
+
+        const allArtists = createArtistsData(allArtworks);
+        const artistOfTheMonth = allArtists[Math.floor(Math.random() * allArtists.length)];
+
+
+        // --- DOM Elements & Navigation ---
+        const appContainer = document.getElementById('app-container');
+        const languageSwitcher = document.getElementById('language-switcher');
+        const aiAssistantPanel = document.getElementById('ai-assistant-panel');
+        const closeAiBtn = document.getElementById('close-ai-btn');
+
+        // --- Rendering Functions ---
+
+        // Main navigation function
+        function navigate(page, artwork, artist) {
+            currentPage = page;
+            selectedArtwork = artwork || null;
+            selectedArtist = artist || null;
+            appContainer.innerHTML = ''; // Clear container
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            switch (currentPage) {
+                case 'home':
+                    renderHomePage();
+                    break;
+                case 'artwork-list':
+                    renderArtworkGrid(allArtworks);
+                    break;
+                case 'artwork-detail':
+                    renderArtworkDetail(selectedArtwork);
+                    break;
+                case 'artists':
+                    renderArtistsPage();
+                    break;
+                case 'artist-detail':
+                    renderArtistDetail(selectedArtist);
+                    break;
+                case 'community':
+                    renderCommunityPage();
+                    break;
+            }
+        }
+
+        function updateTranslations() {
+            document.getElementById('gallery-title').textContent = translations[language].gallery;
+            document.getElementById('home-btn').textContent = translations[language].home;
+            document.getElementById('artwork-btn').textContent = translations[language].artwork;
+            document.getElementById('artists-btn').textContent = translations[language].artists;
+            document.getElementById('community-btn').textContent = translations[language].community;
+            document.getElementById('export-btn').textContent = translations[language].exportGuide;
+        }
+
+        function renderHomePage() {
+            const homeContent = `
+                ${renderBanner()}
+                <div class="text-center py-8">
+                    <h2 style="font-size: 2rem; font-weight: 700;">${translations[language].exploreArtworksSection}</h2>
+                </div>
+                <div class="artwork-grid" id="artwork-grid"></div>
+                ${renderArtistOfTheMonth()}
+            `;
+            appContainer.innerHTML = homeContent;
+            
+            // Moved the carousel logic here to ensure elements are in the DOM before querying them
+            const banners = [
+                { id: 1, imageUrl: "https://placehold.co/1200x400/FF5733/FFFFFF?text=Discover+Indian+Art", text: translations[language].discoverArtists },
+                { id: 2, imageUrl: "https://placehold.co/1200x400/33FF57/FFFFFF?text=Explore+Unique+Artworks", text: translations[language].exploreArtworks },
+                { id: 3, imageUrl: "https://placehold.co/1200x400/5733FF/FFFFFF?text=Join+Our+Community", text: translations[language].joinCommunity }
+            ];
+            let activeIndex = 0;
+            let interval;
+            
+            const carousel = document.querySelector('#banner-carousel');
+            const dotsContainer = document.querySelector('#banner-dots');
+            
+            if (carousel && dotsContainer) {
+                function updateCarousel() {
+                    carousel.style.transform = `translateX(-${activeIndex * 100}%)`;
+                    dotsContainer.querySelectorAll('.dot').forEach((dot, index) => {
+                        dot.classList.toggle('active', index === activeIndex);
+                    });
+                }
+
+                function startInterval() {
+                    clearInterval(interval);
+                    interval = setInterval(() => {
+                        activeIndex = (activeIndex + 1) % banners.length;
+                        updateCarousel();
+                    }, 5000);
+                }
+                
+                dotsContainer.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('dot')) {
+                        activeIndex = parseInt(e.target.dataset.index, 10);
+                        updateCarousel();
+                        startInterval();
+                    }
+                });
+                
+                startInterval();
+            }
+
+            renderArtworkGrid(allArtworks, 'artwork-grid');
+        }
+        
+        function renderBanner() {
+            const banners = [
+                { id: 1, imageUrl: "https://placehold.co/1200x400/FF5733/FFFFFF?text=Discover+Indian+Art", text: translations[language].discoverArtists },
+                { id: 2, imageUrl: "https://placehold.co/1200x400/33FF57/FFFFFF?text=Explore+Unique+Artworks", text: translations[language].exploreArtworks },
+                { id: 3, imageUrl: "https://placehold.co/1200x400/5733FF/FFFFFF?text=Join+Our+Community", text: translations[language].joinCommunity }
+            ];
+            
+            return `
+                <div class="hero-banner">
+                    <div class="banner-carousel" id="banner-carousel">
+                        ${banners.map(banner => `
+                            <div class="banner-slide">
+                                <img src="${banner.imageUrl}" alt="${banner.text}">
+                                <div class="banner-text">
+                                    <h2>${banner.text}</h2>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="banner-dots" id="banner-dots">
+                        ${banners.map((_, index) => `<button class="dot ${index === 0 ? 'active' : ''}" data-index="${index}"></button>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderArtworkGrid(artworks, containerId) {
+            const container = document.getElementById(containerId || 'app-container');
+            container.innerHTML = `
+                <div class="artwork-grid">
+                    ${artworks.map(artwork => `
+                        <div class="artwork-card" data-artwork-id="${artwork.id}">
+                            <img src="${artwork.imageUrl}" alt="${artwork.title}">
+                            <div class="artwork-overlay">
+                                <h3>${artwork.title}</h3>
+                                <p>${translations[language].byArtist} ${artwork.artistName}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.querySelectorAll('.artwork-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const artworkId = parseInt(e.currentTarget.dataset.artworkId, 10);
+                    const artwork = allArtworks.find(a => a.id === artworkId);
+                    if (artwork) {
+                        navigate('artwork-detail', artwork);
+                    }
+                });
+            });
+        }
+
+        function renderArtistOfTheMonth() {
+            return `
+                <div class="artist-of-month">
+                    <h3>${translations[language].artistOfTheMonth}</h3>
+                    <img src="${artistOfTheMonth.profilePic}" alt="${artistOfTheMonth.name}">
+                    <div class="artist-name-container">
+                        <h4>${artistOfTheMonth.name}</h4>
+                        ${artistOfTheMonth.verified ? `<span class="verified-badge" title="${translations[language].verifiedArtist}">✓</span>` : ''}
+                    </div>
+                    <p>${artistOfTheMonth.bio}</p>
+                    <button class="btn btn-primary mt-4" onclick="navigate('artist-detail', null, allArtists.find(a => a.id === ${artistOfTheMonth.id}))">
+                        ${translations[language].viewProfile}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderArtworkDetail(artwork) {
+            const artworkDetailHTML = `
+                <div class="artwork-detail">
+                    <div>
+                        <button class="btn-link" onclick="navigate('home')">
+                            <span style="display:inline-block; vertical-align:middle;">&larr;</span> ${translations[language].backToHome}
+                        </button>
+                        <div class="artwork-detail-image-container">
+                            <img src="${artwork.imageUrl}" alt="${artwork.title}" class="artwork-detail-image">
+                        </div>
+                    </div>
+                    <div class="artwork-detail-content">
+                        <h2>${artwork.title}</h2>
+                        <p class="artist-link" onclick="navigate('artist-detail', null, allArtists.find(a => a.id === ${artwork.artistId}))">
+                            ${translations[language].byArtist} ${artwork.artistName}
+                        </p>
+                        <p>${artwork.description}</p>
+                        <button class="btn btn-primary" onclick="openCollectionsModal()">
+                            ${translations[language].saveToCollection}
+                        </button>
+                    </div>
+                </div>
+            `;
+            appContainer.innerHTML = artworkDetailHTML;
+        }
+
+        function renderArtistsPage() {
+            const artistsHTML = `
+                <div class="artist-page">
+                    <h2>${translations[language].allArtists}</h2>
+                    <div class="artist-grid">
+                        ${allArtists.map(artist => `
+                            <div class="artist-card" data-artist-id="${artist.id}">
+                                <img src="${artist.profilePic}" alt="${artist.name}">
+                                <div class="artist-name-container">
+                                    <h4>${artist.name}</h4>
+                                    ${artist.verified ? `<span class="verified-badge" title="${translations[language].verifiedArtist}">✓</span>` : ''}
+                                </div>
+                                <p>${artist.community}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            appContainer.innerHTML = artistsHTML;
+            appContainer.querySelectorAll('.artist-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const artistId = parseInt(e.currentTarget.dataset.artistId, 10);
+                    const artist = allArtists.find(a => a.id === artistId);
+                    if (artist) {
+                        navigate('artist-detail', null, artist);
+                    }
+                });
+            });
+        }
+
+        function renderArtistDetail(artist) {
+            const artistArtworks = allArtworks.filter(a => a.artistId === artist.id);
+            const artistDetailHTML = `
+                <div class="artist-page">
+                    <button class="btn-link" onclick="navigate('artists')">
+                        <span style="display:inline-block; vertical-align:middle;">&larr;</span> Back to Artists
+                    </button>
+                    <div class="artist-detail">
+                        <div class="artist-detail-header">
+                            <img src="${artist.profilePic}" alt="${artist.name}">
+                            <div>
+                                <div class="artist-name-container">
+                                    <h2>${artist.name}</h2>
+                                    ${artist.verified ? `<span class="verified-badge" title="${translations[language].verifiedArtist}">✓</span>` : ''}
+                                </div>
+                                <p style="color:var(--light-text-color);">Community: ${artist.community}</p>
+                                <p style="color:var(--light-text-color); font-size: 0.875rem;">${artist.artworkCount} artworks uploaded</p>
+                            </div>
+                        </div>
+                        <p>${artist.bio}</p>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin: 2rem 0 1rem;">${translations[language].artworksBy} ${artist.name}</h3>
+                    <div id="artist-artworks-grid" class="artwork-grid"></div>
+                </div>
+            `;
+            appContainer.innerHTML = artistDetailHTML;
+            renderArtworkGrid(artistArtworks, 'artist-artworks-grid');
+        }
+        
+        function renderCommunityPage() {
+            const communityPosts = [
+                { id: 1, user: 'Priya Sharma', avatar: 'https://placehold.co/40x40/FF5733/FFFFFF?text=PS', content: 'Just finished my first Warli painting! It was a very meditative experience. Highly recommend it!' },
+                { id: 2, user: 'Rajesh Kumar', avatar: 'https://placehold.co/40x40/33FF57/FFFFFF?text=RK', content: 'Shared a new Gond Art piece. Check it out in my profile!' },
+                { id: 3, user: 'Community Admin', avatar: 'https://placehold.co/40x40/5733FF/FFFFFF?text=A', content: 'New workshop on Madhubani painting this Friday. Limited spots available!' },
+            ];
+            
+            const communityHTML = `
+                <div class="community-page">
+                    <h2>${translations[language].communityTitle}</h2>
+                    <div class="community-grid">
+                        <div class="community-main">
+                            <div class="community-section">
+                                <h3>Community Feed</h3>
+                                ${communityPosts.map(post => `
+                                    <div class="post-card">
+                                        <h4>${post.user}</h4>
+                                        <p>${post.content}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div style="display: flex; gap: 1.5rem;">
+                                <div class="community-section" style="flex: 1;">
+                                    <h3>${translations[language].festivals}</h3>
+                                    <!-- Festival content -->
+                                </div>
+                                <div class="community-section" style="flex: 1;">
+                                    <h3>${translations[language].events}</h3>
+                                    <!-- Events content -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="community-sidebar">
+                            <div class="community-section">
+                                <h3>${translations[language].following}</h3>
+                                <!-- Following content -->
+                            </div>
+                            <div class="community-section">
+                                <h3>${translations[language].artistSpotlight}</h3>
+                                <!-- Artist spotlight content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            appContainer.innerHTML = communityHTML;
+        }
+
+        function toggleAIAssistant() {
+            isAIAssistantOpen = !isAIAssistantOpen;
+            aiAssistantPanel.classList.toggle('open', isAIAssistantOpen);
+        }
+
+        function openCollectionsModal() {
+            const modal = document.getElementById('collections-modal');
+            const modalContent = document.getElementById('collections-modal-content');
+            
+            let modalHTML = '';
+            if (selectedArtwork) {
+                modalHTML += `
+                    <p>Save "${selectedArtwork.title}" to a collection:</p>
+                    <div class="collections-list">
+                        ${collections.map(col => `
+                            <div class="collection-item" data-collection-id="${col.id}">
+                                <span>${col.name} (${col.artworks.length})</span>
+                                <button class="btn btn-primary btn-save-to-collection" data-collection-id="${col.id}">${translations[language].save}</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #ddd;">
+                        <p>${translations[language].newCollection}:</p>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                            <input type="text" id="new-collection-name" placeholder="${translations[language].collectionName}" style="flex-grow: 1; padding: 0.5rem; border: 1px solid #ccc; border-radius: 0.5rem;">
+                            <button class="btn btn-primary" id="create-new-collection-btn">${translations[language].create}</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                modalHTML += `<p>You can manage your collections here.</p>`;
+            }
+
+            modalContent.innerHTML = modalHTML;
+            
+            modal.classList.add('open');
+
+            document.getElementById('close-collections-modal').onclick = () => {
+                modal.classList.remove('open');
+            };
+
+            const createBtn = document.getElementById('create-new-collection-btn');
+            if (createBtn) {
+                createBtn.addEventListener('click', () => {
+                    const nameInput = document.getElementById('new-collection-name');
+                    if (nameInput.value.trim()) {
+                        const newCollection = {
+                            id: Date.now(),
+                            name: nameInput.value.trim(),
+                            artworks: selectedArtwork ? [selectedArtwork] : []
+                        };
+                        collections.push(newCollection);
+                        modal.classList.remove('open');
+                        console.log('Collections updated:', collections);
+                    }
+                });
+            }
+        }
+
+        function openExportGuideModal() {
+            const modal = document.getElementById('export-guide-modal');
+            const checklist = document.getElementById('export-checklist');
+            
+            // Re-render checklist with current translations
+            checklist.innerHTML = `
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">${translations[language].exportGuideTitle}</h3>
+                <p>${translations[language].exportGuideIntro}</p>
+                <ul class="guide-checklist" id="export-checklist-content">
+                    <li data-id="1"><input type="checkbox" style="display: none;"> <label>${translations[language].document}</label></li>
+                    <li data-id="2"><input type="checkbox" style="display: none;"> <label>${translations[language].packaging}</label></li>
+                    <li data-id="3"><input type="checkbox" style="display: none;"> <label>${translations[language].quality}</label></li>
+                    <li data-id="4"><input type="checkbox" style="display: none;"> <label>${translations[language].compliance}</label></li>
+                    <li data-id="5"><input type="checkbox" style="display: none;"> <label>${translations[language].description}</label></li>
+                </ul>
+            `;
+
+            modal.classList.add('open');
+            
+            // Add click listener for toggling checkboxes
+            checklist.querySelectorAll('li').forEach(item => {
+                item.addEventListener('click', () => {
+                    item.classList.toggle('checked');
+                });
+            });
+
+            document.getElementById('close-export-guide-modal').onclick = () => {
+                modal.classList.remove('open');
+            };
+        }
+
+
+        // --- AI Assistant Logic (Mock) ---
+        function displayMessage(role, text) {
+            const chatWindow = document.getElementById('chat-window');
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('chat-message', role);
+            msgDiv.textContent = text;
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll
+        }
+
+        function getAIResponse(prompt) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const lowerPrompt = prompt.toLowerCase();
+                    if (lowerPrompt.includes('warli')) {
+                        resolve({ text: "Warli art is a form of tribal art from the Warli tribe of Maharashtra, India. It is characterized by its simple geometric shapes like circles, triangles, and squares, and is traditionally done on the walls of their houses. The paintings depict daily life, social rituals, and beliefs." });
+                    } else if (lowerPrompt.includes('gond')) {
+                        resolve({ text: "Gond art is a form of folk art from the Gond community of Madhya Pradesh. It is known for its intricate patterns of lines and dots, which are used to fill the vivid motifs of animals, trees, and gods. Each artist has a unique pattern of filling the figures, which is their signature style." });
+                    } else if (lowerPrompt.includes('madhubani')) {
+                        resolve({ text: "Madhubani painting, or Mithila art, originates from the Mithila region of Bihar. It is done with fingers, twigs, brushes, nib-pens, and matchsticks using natural dyes and pigments. The art is known for its dense patterns and mythological themes, often depicting gods, goddesses, and nature." });
+                    } else {
+                        resolve({ text: "I'm not sure about that, but I can tell you about Warli, Gond, and Madhubani art. Try asking me about one of those!" });
+                    }
+                }, 1500);
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const homeBtn = document.getElementById('home-btn');
+            const artworkBtn = document.getElementById('artwork-btn');
+            const artistsBtn = document.getElementById('artists-btn');
+            const communityBtn = document.getElementById('community-btn');
+            const exportBtn = document.getElementById('export-btn');
+            const aiAssistantBtn = document.getElementById('ai-assistant-btn');
+            const chatInput = document.getElementById('chat-input-field');
+            const sendChatBtn = document.getElementById('send-chat-btn');
+
+            homeBtn.addEventListener('click', () => navigate('home'));
+            artworkBtn.addEventListener('click', () => navigate('artwork-list'));
+            artistsBtn.addEventListener('click', () => navigate('artists'));
+            communityBtn.addEventListener('click', () => navigate('community'));
+            exportBtn.addEventListener('click', () => openExportGuideModal());
+            aiAssistantBtn.addEventListener('click', () => toggleAIAssistant());
+            closeAiBtn.addEventListener('click', () => toggleAIAssistant());
+            languageSwitcher.addEventListener('change', (e) => {
+                language = e.target.value;
+                updateTranslations();
+                navigate(currentPage, selectedArtwork, selectedArtist);
+            });
+
+            sendChatBtn.addEventListener('click', async () => {
+                const userMessage = chatInput.value.trim();
+                if (!userMessage) return;
+
+                displayMessage('user', userMessage);
+                chatInput.value = '';
+
+                // Add a typing indicator
+                const loadingIndicator = document.createElement('div');
+                loadingIndicator.classList.add('chat-message', 'bot');
+                loadingIndicator.innerHTML = '<span class="loading-dots">...</span>';
+                document.getElementById('chat-window').appendChild(loadingIndicator);
+                document.getElementById('chat-window').scrollTop = document.getElementById('chat-window').scrollHeight;
+
+                const response = await getAIResponse(userMessage);
+                
+                document.getElementById('chat-window').removeChild(loadingIndicator); // Remove typing indicator
+                displayMessage('bot', response.text);
+            });
+            
+            // Initial render
+            navigate('home');
+            updateTranslations();
+        });
+    </script>
+
 </body>
 </html>
