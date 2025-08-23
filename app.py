@@ -52,7 +52,7 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if 'email' not in session:
-            flash("You must be logged in to access this page.", "warning")
+            # flash("You must be logged in to access this page.", "warning")
             return redirect(url_for('login'))
         return f(*args, **kwargs)
     return decorated_function
@@ -83,7 +83,7 @@ def register():
         # Check if user already exists
         if User.query.filter((User.email == email) | (User.username == username)).first():
             flash("Email or username already exists.", "danger")
-            return redirect(url_for('login'))  # Redirect to login page to show modal again
+            return render_template('login.html', show_register_modal=True)
 
         hashed_password = generate_password_hash(password)
         new_user = User(
@@ -95,9 +95,9 @@ def register():
         db.session.add(new_user)
         db.session.commit()
         flash("Registration successful! Please log in.", "success")
-        return redirect(url_for('login'))  # Always redirect to login after registration
+        return redirect(url_for('login'))
 
-    return render_template('register.html')
+    return redirect(url_for('login', show_register='true'))
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -111,7 +111,7 @@ def login():
 
         if not user:
             flash('Email not registered. Please sign up!', 'warning')
-            return redirect(url_for('register'))
+            return render_template('login.html', show_register_modal=True)
 
         if user and check_password_hash(user.password, password):
             session["user_id"] = user.id
@@ -131,7 +131,9 @@ def login():
             return render_template('login.html', show_otp_modal=True)
 
         flash('Invalid email or password.', 'danger')
-    return render_template('login.html')
+    # For GET request, check if we need to show the register modal from a redirect
+    show_register = request.args.get('show_register') == 'true'
+    return render_template('login.html', show_register_modal=show_register)
 
 @app.route('/verify_otp', methods=['POST'])
 def verify_otp():
