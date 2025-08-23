@@ -684,7 +684,7 @@
 
     <!-- Header -->
     <header>
-        <h1 id="gallery-title">Artisan Echo</h1>
+        <h1 id="gallery-title">KalaKrithi</h1>
         <nav class="hidden md:flex">
             <button id="home-btn" class="nav-btn">Home</button>
             <button id="artwork-btn" class="nav-btn">Artwork</button>
@@ -699,8 +699,8 @@
                 <option value="hi">HI</option>
             </select>
             <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-            <!-- Profile icon: add id for click -->
-            <svg id="profile-icon" class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <button id="account-btn" class="btn-primary" style="background-color: var(--secondary-color); margin-right: 0.5rem;">Account</button>
             <button id="ai-assistant-btn" class="btn-primary flex-center p-2 rounded-full">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
             </button>
@@ -751,20 +751,6 @@
         </div>
     </div>
 
-    <!-- User Profile Modal (NEW) -->
-    <div id="profile-modal" class="modal">
-        <div class="modal-content" style="max-width: 400px;">
-            <button class="close-modal-btn" id="close-profile-modal">&times;</button>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img id="profile-avatar" src="https://placehold.co/100x100/4DB6AC/fff?text=U" alt="User" style="width:100px;height:100px;border-radius:50%;margin-bottom:1rem;">
-                <h3 id="profile-name" style="margin:0;"></h3>
-                <p id="profile-email" style="color:var(--light-text-color);margin:0 0 1rem 0;"></p>
-                <textarea id="profile-bio" style="width:100%;min-height:60px;border-radius:0.5rem;border:1px solid #ccc;padding:0.5rem;margin-bottom:1rem;resize:vertical;"></textarea>
-                <button id="save-profile-btn" class="btn btn-primary" style="width:100%;">Save Bio</button>
-            </div>
-        </div>
-    </div>
-
     <!-- The JavaScript logic lives here for simplicity -->
     <script>
         // --- Data & State Management ---
@@ -790,53 +776,118 @@
         };
         
         const allArtworks = [
-            { id: 1, title: "Warli Painting", artistId: 1, artistName: "Jivya Soma Mashe", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Warli+Painting", description: "White geometric stick-figure motifs on red-ochre backgrounds; social life and rituals.", community: "Warli" },
-            { id: 2, title: "Gond Painting", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/800x600/4DB6AC/EAECEE?text=Gond+Painting", description: "Vivid natural motifs, dots and lines, storytelling of flora-fauna and myths.", community: "Gond" },
-            { id: 3, title: "Madhubani (Mithila)", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art", description: "Dense geometric patterns, mythological themes, hand-painted with natural pigments.", community: "Mithila" },
-            { id: 4, title: "Pattachitra", artistId: 4, artistName: "Raghunath Sahoo", imageUrl: "https://placehold.co/900x600/9575CD/EAECEE?text=Pattachitra", description: "Cloth scroll paintings with intricate mythological narratives.", community: "Odisha" },
-            { id: 5, title: "Pithora Painting", artistId: 5, artistName: "Rathwa/Bhilala community artists", imageUrl: "https://placehold.co/600x800/64B5F6/EAECEE?text=Pithora+Painting", description: "Ritual murals invoking ancestral deities, bold colors and symbolic animals.", community: "Rathwa" },
-            { id: 6, title: "Saura Painting", artistId: 6, artistName: "Manas Das", imageUrl: "https://placehold.co/800x600/FF8A65/EAECEE?text=Saura+Painting", description: "Linear ikons painted for rituals on earthen walls using natural pigments.", community: "Saura" },
-            { id: 7, title: "Sohrai Painting", artistId: 7, artistName: "Tribal women artists (TWAC)", imageUrl: "https://placehold.co/600x900/4FC3F7/EAECEE?text=Sohrai+Painting", description: "Harvest murals with layered red-black-white pigments; fertility motifs.", community: "Sohrai" },
-            { id: 8, title: "Khovar Painting", artistId: 8, artistName: "Tribal women artists", imageUrl: "https://placehold.co/900x600/BA68C8/EAECEE?text=Khovar+Painting", description: "Bridal chamber murals using sgraffito technique; fertility and womb symbols.", community: "Khovar" },
-            { id: 9, title: "Cheriyal Scroll Painting", artistId: 9, artistName: "Cheriyal craft families", imageUrl: "https://placehold.co/600x800/81C784/EAECEE?text=Cheriyal+Art", description: "Narrative scrolls with bold outlines depicting epics and folk tales.", community: "Cheriyal" },
-            { id: 10, title: "Phad Painting", artistId: 10, artistName: "Joshi family", imageUrl: "https://placehold.co/800x600/DCE775/EAECEE?text=Phad+Painting", description: "Long scroll paintings used by itinerant bards to narrate local deities' stories.", community: "Joshi" },
-            { id: 11, title: "Kalamkari", artistId: 11, artistName: "Mullapudi families", imageUrl: "https://placehold.co/600x800/9B59B6/EAECEE?text=Kalamkari", description: "Hand-painted/printed textiles with epic narratives and natural dyes.", community: "Mullapudi" },
-            { id: 12, title: "Rogan Art", artistId: 12, artistName: "Mansukhbhai Khatri", imageUrl: "https://placehold.co/800x600/64B5F6/EAECEE?text=Rogan+Art", description: "Oil-based fabric painting using intricate stylized motifs.", community: "Khatri" },
-            { id: 13, title: "Dokra (Dhokra) Metal Craft", artistId: 13, artistName: "Dokra artisan communities", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Dokra+Craft", description: "Lost-wax metal casting producing rustic tribal figurines and jewelry.", community: "Dokra" },
-            { id: 14, title: "Kondapalli Toys", artistId: 14, artistName: "Kondapalli artisan families", imageUrl: "https://placehold.co/900x600/E57373/EAECEE?text=Kondapalli+Toys", description: "Lightweight painted wooden toys made with traditional methods.", community: "Kondapalli" },
-            { id: 15, title: "Kotpad Weaving", artistId: 15, artistName: "Gobardhan Panika", imageUrl: "https://placehold.co/600x800/81C784/EAECEE?text=Kotpad+Weaving", description: "Natural-dyed handloom weaving with tribal motifs.", community: "Panika" },
-            { id: 16, title: "Bastar Art", artistId: 16, artistName: "Bastar artisan communities", imageUrl: "https://placehold.co/800x600/DCE775/EAECEE?text=Bastar+Art", description: "Metal, wood and terracotta crafts with tribal symbols.", community: "Bastar" },
-            { id: 17, title: "Lambani / Banjara Embroidery", artistId: 17, artistName: "Banjara/Lambani artisans", imageUrl: "https://placehold.co/600x900/BA68C8/EAECEE?text=Lambani+Embroidery", description: "Mirror-work, colorful embroidery used in garments and accessories.", community: "Banjara" },
-            { id: 18, title: "Toda Embroidery", artistId: 18, artistName: "Toda community weavers", imageUrl: "https://placehold.co/900x600/4FC3F7/EAECEE?text=Toda+Embroidery", description: "Exquisite red and white embroidered shawls and linens.", community: "Toda" },
-            { id: 19, title: "Phulkari (folk variant)", artistId: 19, artistName: "Traditional craftswomen", imageUrl: "https://placehold.co/600x800/4DB6AC/EAECEE?text=Phulkari", description: "Intricate floral embroidery traditionally on shawls and dupattas.", community: "Craftswomen" },
-            { id: 20, title: "Chitrakathi", artistId: 20, artistName: "Thakar storytellers", imageUrl: "https://placehold.co/800x600/FF8A65/EAECEE?text=Chitrakathi", description: "Painted narrative panels used for oral storytelling performances.", community: "Thakar" },
-            { id: 21, title: "Patua Art", artistId: 21, artistName: "Patua artists", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Patua+Art", description: "Traditional Bengali scroll paintings depicting mythology and social commentary.", community: "Patua" },
-            { id: 22, title: "Ganjifa Cards", artistId: 22, artistName: "Ganjifa artisans", imageUrl: "https://placehold.co/800x600/FFB74D/EAECEE?text=Ganjifa+Cards", description: "Circular playing cards with intricate paintings of deities and legends.", community: "Ganjifa" },
-            { id: 23, title: "Sanjhi Paper Craft", artistId: 23, artistName: "Sanjhi artists", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Sanjhi+Craft", description: "Intricate paper stencils used for creating beautiful rangoli-like floor patterns.", community: "Sanjhi" },
-            { id: 24, title: "Mata Ni Pachedi", artistId: 24, artistName: "Vaghri community", imageUrl: "https://placehold.co/900x600/81C784/EAECEE?text=Mata+Ni+Pachedi", description: "Cloth painting dedicated to goddesses, painted with black and red natural dyes.", community: "Vaghri" },
-            { id: 25, title: "Lippan Art", artistId: 25, artistName: "Kutch artisans", imageUrl: "https://placehold.co/600x800/64B5F6/EAECEE?text=Lippan+Art", description: "Mud and mirror relief work from the Kutch region.", community: "Kutch" },
-            { id: 26, title: "Sikki Grass Craft", artistId: 26, artistName: "Sikki artisans", imageUrl: "https://placehold.co/800x600/4FC3F7/EAECEE?text=Sikki+Craft", description: "Intricate baskets and figures woven from golden grass.", community: "Sikki" },
-            { id: 27, title: "Kawad Art", artistId: 27, artistName: "Kawad makers", imageUrl: "https://placehold.co/600x900/BA68C8/EAECEE?text=Kawad+Art", description: "Portable wooden shrine with painted doors, used for storytelling.", community: "Kawad" },
-            { id: 28, title: "Miniature Painting", artistId: 28, artistName: "Miniature painters", imageUrl: "https://placehold.co/900x600/9575CD/EAECEE?text=Miniature+Painting", description: "Detailed small-scale paintings, often depicting court life and mythology.", community: "Painters" },
-            { id: 29, title: "Kalighat Painting", artistId: 29, artistName: "Patuas of Kalighat", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Kalighat+Painting", description: "A style of quick, bold watercolor paintings on paper.", community: "Kalighat" },
-            { id: 30, title: "Ganjifa Art", artistId: 30, artistName: "Orissa artisans", imageUrl: "https://placehold.co/800x600/FFB74D/EAECEE?text=Ganjifa+Art", description: "Colorful, hand-painted playing cards from Odisha.", community: "Orissa" },
-            { id: 31, title: "Kalamkari Painting", artistId: 31, artistName: "Kalamkari families", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Kalamkari+Painting", description: "Artistic pen-work on cotton fabric, a blend of art and storytelling.", community: "Kalamkari" },
-            { id: 32, title: "Santhal Painting", artistId: 32, artistName: "Santhal artists", imageUrl: "https://placehold.co/900x600/81C784/EAECEE?text=Santhal+Painting", description: "Traditional tribal art from the Santhal community, depicting village life.", community: "Santhal" },
-            { id: 33, title: "Manjusha Art", artistId: 33, artistName: "Manjusha artists", imageUrl: "https://placehold.co/600x800/64B5F6/EAECEE?text=Manjusha+Art", description: "A unique snake motif-based art style from Bihar.", community: "Manjusha" },
-            { id: 34, title: "Tanjore Painting", artistId: 34, artistName: "Tanjore painters", imageUrl: "https://placehold.co/800x600/4FC3F7/EAECEE?text=Tanjore+Painting", description: "Classical South Indian painting with gold foil and gem work.", community: "Tanjore" },
-            { id: 35, title: "Wada Art", artistId: 35, artistName: "Wada community", imageUrl: "https://placehold.co/600x900/BA68C8/EAECEE?text=Wada+Art", description: "Vibrant and symbolic art forms from the Wada region.", community: "Wada" },
-            { id: 36, title: "Pithora Mural", artistId: 36, artistName: "Pithora artists", imageUrl: "https://placehold.co/900x600/9575CD/EAECEE?text=Pithora+Mural", description: "A ritualistic painting from Gujarat and Madhya Pradesh.", community: "Pithora" },
-            { id: 37, title: "Gond Art", artistId: 37, artistName: "Venkat Raman Singh Shyam", imageUrl: "https://placehold.co/600x800/E57373/EAECEE?text=Gond+Art+Variant", description: "Another beautiful example of Gond art with intricate patterns.", community: "Gond" },
-            { id: 38, title: "Madhubani Painting", artistId: 38, artistName: "Sita Devi", imageUrl: "https://placehold.co/800x600/FFB74D/EAECEE?text=Madhubani+Variant", description: "A detailed Madhubani painting showing a ceremonial scene.", community: "Mithila" },
-            { id: 39, title: "Warli Art", artistId: 39, artistName: "Rajesh Vangad", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Warli+Art+Variant", description: "A modern take on Warli painting with a new color palette.", community: "Warli" },
-            { id: 40, title: "Pattachitra Scroll", artistId: 40, artistName: "Pradip Kumar Mohanty", imageUrl: "https://placehold.co/900x600/81C784/EAECEE?text=Pattachitra+Scroll", description: "A long scroll painting telling a mythological story from Odisha.", community: "Odisha" },
-            { id: 41, title: "Gond Art 2", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/600x800/4DB6AC/EAECEE?text=Gond+Art+2", description: "A second Gond artwork.", community: "Gond" },
-            { id: 42, title: "Gond Art 3", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/800x600/4DB6AC/EAECEE?text=Gond+Art+3", description: "A third Gond artwork.", community: "Gond" },
-            { id: 43, title: "Gond Art 4", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "https://placehold.co/600x900/4DB6AC/EAECEE?text=Gond+Art+4", description: "A fourth Gond artwork.", community: "Gond" },
-            { id: 44, title: "Madhubani Painting 2", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art+2", description: "A second Madhubani artwork.", community: "Mithila" },
-            { id: 45, title: "Madhubani Painting 3", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art+3", description: "A third Madhubani artwork.", community: "Mithila" },
-            { id: 46, title: "Madhubani Painting 4", artistId: 3, artistName: "Baua Devi", imageUrl: "https://placehold.co/600x900/FFB74D/EAECEE?text=Madhubani+Art+4", description: "A fourth Madhubani artwork.", community: "Mithila" }
+            { id: 1, title: "Warli Painting", artistId: 1, artistName: "Jivya Soma Mashe", imageUrl: "/static/output/output/Warli painting/artphotos/Warli.webp", description: "White geometric stick-figure motifs on red-ochre backgrounds; social life and rituals.", community: "Warli" },
+            { id: 2, title: "Gond Painting", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "/static/output/output/Gond painting/artphotos/Gond.webp", description: "Vivid natural motifs, dots and lines, storytelling of flora-fauna and myths.", community: "Gond" },
+            { id: 3, title: "Madhubani (Mithila)", artistId: 3, artistName: "Mahasundari Devi", imageUrl: "/static/output/output/Madhubani painting/artphotos/Madhubani.webp", description: "Dense geometric patterns, mythological themes, hand-painted with natural pigments.", community: "Mithila" },
+            { id: 4, title: "Pattachitra", artistId: 4, artistName: "Raghunath Mohapatra", imageUrl: "/static/output/output/Pattachitra/artphotos/Pattachitra.jpg", description: "Cloth scroll paintings with intricate mythological narratives.", community: "Odisha" },
+            { id: 5, title: "Pithora Painting", artistId: 5, artistName: "Rathwa/Bhilala community artists", imageUrl: "/static/output/output/Pithora painting/artphotos/Pithora painting_Pithora painting.jpg", description: "Ritual murals invoking ancestral deities, bold colors and symbolic animals.", community: "Rathwa" },
+            { id: 6, title: "Sohrai Painting", artistId: 6, artistName: "Rukmani Devi", imageUrl: "/static/output/output/Sohrai painting/artphotos/Sohrai painting_Sohrai painting.jpg", description: "Harvest murals with layered red-black-white pigments; fertility motifs.", community: "Sohrai" },
+            // { id: 7, title: "Phad Painting", artistId: 7, artistName: "Kalyan Joshi", imageUrl: "/static/output/output/Phad painting/artphotos/Phad painting_Phad painting.jpg", description: "Long scroll paintings used by itinerant bards to narrate local deities' stories.", community: "Joshi" },
+            // { id: 8, title: "Kalamkari", artistId: 8, artistName: "Jonnalagadda Gurappa Chetty", imageUrl: "/static/output/output/Kalamkari/artphotos/Kalamkari_Kalamkari.jpg", description: "Hand-painted/printed textiles with epic narratives and natural dyes.", community: "Mullapudi" },
+            // { id: 9, title: "Cheriyal Scroll Painting", artistId: 9, artistName: "Nageshwar Varma", imageUrl: "/static/output/output/Cheriyal scroll painting/artphotos/Cheriyal scroll painting_Cheriyal scroll painting.jpg", description: "Narrative scrolls with bold outlines depicting epics and folk tales.", community: "Cheriyal" },
+            // { id: 10, title: "Bhil Painting", artistId: 10, artistName: "Bhuri Bai", imageUrl: "/static/output/output/Bhil painting/artphotos/Bhil painting_Bhil painting.jpg", description: "Traditional tribal art from the Bhil community, depicting nature and daily life.", community: "Bhil" },
+            { id: 11, title: "Warli Art Variant", artistId: 1, artistName: "Jivya Soma Mashe", imageUrl: "/static/output/output/Warli painting/artphotos/Warli painting_Warli painting.jpg", description: "Another beautiful example of Warli art with traditional motifs.", community: "Warli" },
+            { id: 12, title: "Gond Art Variant", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "/static/output/output/Gond painting/artphotos/Gond painting_Gond painting.jpg", description: "Another stunning Gond artwork with intricate patterns.", community: "Gond" },
+            { id: 13, title: "Madhubani Variant", artistId: 3, artistName: "Mahasundari Devi", imageUrl: "/static/output/output/Madhubani painting/artphotos/MadhiBani.jpg", description: "A detailed Madhubani painting showing traditional patterns.", community: "Mithila" },
+            { id: 14, title: "Pattachitra Variant", artistId: 4, artistName: "Raghunath Mohapatra", imageUrl: "/static/output/output/Pattachitra/artphotos/pattachitra 1.jpg", description: "Another beautiful Pattachitra scroll painting.", community: "Odisha" },
+            { id: 15, title: "Gond Art Detail", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "/static/output/output/Gond painting/artphotos/Gond Painting.webp", description: "Detailed Gond art showcasing the unique dot and line patterns.", community: "Gond" },
+            { id: 16, title: "Gond Art Regional", artistId: 2, artistName: "Jangarh Singh Shyam", imageUrl: "/static/output/output/Gond painting/artphotos/Gond Art(Madhy pradesh).webp", description: "Regional variant of Gond art from Madhya Pradesh.", community: "Gond" },
+            { id: 17, title: "Warli Regional", artistId: 1, artistName: "Jivya Soma Mashe", imageUrl: "/static/output/output/Warli painting/artphotos/Warli (maharashtra).jpg", description: "Traditional Warli art from Maharashtra region.", community: "Warli" },
+            { id: 18, title: "Sohrai Art Variant", artistId: 6, artistName: "Rukmani Devi", imageUrl: "/static/output/output/Sohrai painting/artphotos/Sohrai Painting.jpg", description: "Another beautiful Sohrai painting with traditional harvest motifs.", community: "Sohrai" },
+            { id: 19, title: "Phad Art Detail", artistId: 7, artistName: "Kalyan Joshi", imageUrl: "/static/output/output/Phad painting/artphotos/Phad Painting.webp", description: "Detailed Phad painting showcasing traditional narrative art.", community: "Joshi" },
+            { id: 20, title: "Kalamkari Variant", artistId: 8, artistName: "Jonnalagadda Gurappa Chetty", imageUrl: "/static/output/output/Kalamkari/artphotos/kalamkari.jpg", description: "Another stunning Kalamkari artwork with intricate details.", community: "Mullapudi" },
+            { id: 21, title: "Cheriyal Art Detail", artistId: 9, artistName: "Nageshwar Varma", imageUrl: "/static/output/output/Cheriyal scroll painting/artphotos/Cheriyal Scroll Painting.webp", description: "Detailed Cheriyal scroll painting with traditional motifs.", community: "Cheriyal" },
+            { id: 22, title: "Bhil Art Variant", artistId: 10, artistName: "Bhuri Bai", imageUrl: "/static/output/output/Bhil painting/artphotos/Bhils art.jpg", description: "Another beautiful Bhil painting showcasing tribal art traditions.", community: "Bhil" },
+            { id: 23, title: "Bhil Art Detail", artistId: 10, artistName: "Bhuri Bai", imageUrl: "/static/output/output/Bhil painting/artphotos/Bhils art 2.jpg", description: "Detailed Bhil art with traditional tribal patterns.", community: "Bhil" },
+            // Adding new artworks from output2 folder to replace placeholder white squares
+            { id: 24, title: "Chitrakathi Painting", artistId: 11, artistName: "Ganpat Kharade", imageUrl: "/static/images/output2/Chitrakathi_painting/artphotos/Chitrakathi 1.jpg", description: "Traditional narrative scroll paintings from Maharashtra, depicting mythological stories and folk tales.", community: "Chitrakathi" },
+            { id: 25, title: "Kalighat Painting", artistId: 12, artistName: "Jamini Roy", imageUrl: "/static/images/output2/Kalighat_painting/artphotos/Kalighat 1.jpg", description: "Bengali folk art style with bold outlines and vibrant colors, often depicting religious and social themes.", community: "Kalighat" },
+            { id: 26, title: "Mysore Painting", artistId: 13, artistName: "B.K.S. Varma", imageUrl: "/static/images/output2/Mysore_painting/artphotos/Mysore 1.jpg", description: "Classical South Indian painting style with intricate details, gold leaf work, and mythological themes.", community: "Mysore" },
+            { id: 27, title: "Tanjore Painting", artistId: 14, artistName: "Traditional Artist", imageUrl: "/static/images/output2/Tanjore_painting/artphotos/Tanjore 1.jpg", description: "Rich, colorful paintings with gold foil work, depicting Hindu deities and religious themes.", community: "Tanjore" },
+            { id: 28, title: "Miniature Painting", artistId: 15, artistName: "Bichitr Mughal Painter", imageUrl: "/static/images/output2/Miniature_painting/artphotos/Miniature 1.jpg", description: "Intricate small-scale paintings with fine details, often depicting court scenes and royal portraits.", community: "Mughal" },
+            { id: 29, title: "Rogan Painting", artistId: 16, artistName: "Abdul Gafur Khatri", imageUrl: "/static/images/output2/Rogan_painting/artphotos/Rogan 1.jpg", description: "Traditional fabric painting using castor oil-based colors, creating beautiful geometric and floral patterns.", community: "Rogan" },
+            { id: 30, title: "Saura Painting", artistId: 17, artistName: "Dilip Kumar", imageUrl: "/static/images/output2/Saura_painting/artphotos/Saura 1.jpg", description: "Tribal wall paintings from Odisha, featuring stick figures and geometric patterns depicting daily life.", community: "Saura" },
+            { id: 31, title: "Picchwai Painting", artistId: 18, artistName: "Brij Mohan", imageUrl: "/static/images/output2/Picchwai_painting/artphotos/Picchwai 1.jpg", description: "Large cloth paintings used as backdrops in Krishna temples, depicting scenes from Krishna's life.", community: "Picchwai" },
+            { id: 32, title: "Manjusha Painting", artistId: 19, artistName: "Bindeshwari Sharma", imageUrl: "/static/images/output2/Manjusha_painting/artphotos/Manjusha 1.jpg", description: "Angika art form from Bihar, featuring snake motifs and vibrant colors on paper and cloth.", community: "Manjusha" },
+            { id: 33, title: "Tikuli Painting", artistId: 20, artistName: "Traditional Artist", imageUrl: "/static/images/output2/Tikuli_painting/artphotos/Tikuli 1.jpg", description: "Traditional art form using lacquer and gold foil, creating intricate designs on various surfaces.", community: "Tikuli" },
+            { id: 34, title: "Chitrakathi Detail", artistId: 11, artistName: "Parashuram Gangawane", imageUrl: "/static/images/output2/Chitrakathi_painting/artphotos/Chitrakathi 2.jpg", description: "Detailed Chitrakathi painting showcasing traditional narrative art techniques.", community: "Chitrakathi" },
+            { id: 35, title: "Kalighat Variant", artistId: 12, artistName: "Bhaskar Chitrakar", imageUrl: "/static/images/output2/Kalighat_painting/artphotos/Kalighat 2.jpg", description: "Another beautiful Kalighat painting with traditional Bengali folk art style.", community: "Kalighat" },
+            { id: 36, title: "Mysore Detail", artistId: 13, artistName: "Narasimha Murthy", imageUrl: "/static/images/output2/Mysore_painting/artphotos/Mysore 2.jpg", description: "Detailed Mysore painting with intricate gold work and classical themes.", community: "Mysore" },
+            { id: 37, title: "Tanjore Variant", artistId: 14, artistName: "Traditional Artist", imageUrl: "/static/images/output2/Tanjore_painting/artphotos/Tanjore 2.jpg", description: "Another stunning Tanjore painting with rich colors and gold embellishments.", community: "Tanjore" },
+            { id: 38, title: "Miniature Detail", artistId: 15, artistName: "Manohar Das", imageUrl: "/static/images/output2/Miniature_painting/artphotos/Miniature 2.jpg", description: "Detailed miniature painting showcasing fine brushwork and intricate details.", community: "Mughal" },
+            { id: 39, title: "Rogan Variant", artistId: 16, artistName: "Mohammad Hanif Khatri", imageUrl: "/static/images/output2/Rogan_painting/artphotos/Rogan 2.jpg", description: "Another beautiful Rogan painting with traditional geometric patterns.", community: "Rogan" },
+            { id: 40, title: "Saura Variant", artistId: 17, artistName: "Muralidharan Swain", imageUrl: "/static/images/output2/Saura_painting/artphotos/Saura 2.jpg", description: "Another stunning Saura painting with traditional tribal motifs.", community: "Saura" },
+            { id: 41, title: "Picchwai Variant", artistId: 18, artistName: "Rajaram Sharma", imageUrl: "/static/images/output2/Picchwai_painting/artphotos/Picchwai 2.jpg", description: "Another beautiful Picchwai painting depicting Krishna's divine pastimes.", community: "Picchwai" },
+            { id: 42, title: "Manjusha Variant", artistId: 19, artistName: "Kedar Nath Shah", imageUrl: "/static/images/output2/Manjusha_painting/artphotos/Manjusha 2.jpg", description: "Another stunning Manjusha painting with traditional Angika art style.", community: "Manjusha" },
+            { id: 43, title: "Tikuli Variant", artistId: 20, artistName: "Traditional Artist", imageUrl: "/static/images/output2/Tikuli_painting/artphotos/Tikuli 2.jpg", description: "Another beautiful Tikuli painting with intricate lacquer work.", community: "Tikuli" },
+            // Adding more colorful artworks to make the gallery more vibrant
+            { id: 44, title: "Chitrakathi Masterpiece", artistId: 11, artistName: "Subhash Gondhali", imageUrl: "/static/images/output2/Chitrakathi_painting/artphotos/Chitrakathi 3.jpg", description: "A masterful Chitrakathi painting showcasing traditional storytelling art.", community: "Chitrakathi" },
+            { id: 45, title: "Kalighat Masterpiece", artistId: 12, artistName: "Kalam Patua", imageUrl: "/static/images/output2/Kalighat_painting/artphotos/Kalighat 3.jpg", description: "A stunning Kalighat painting with bold colors and traditional motifs.", community: "Kalighat" },
+            { id: 46, title: "Mysore Masterpiece", artistId: 13, artistName: "Sri Siddappa", imageUrl: "/static/images/output2/Mysore_painting/artphotos/Mysore 3.jpg", description: "A beautiful Mysore painting with intricate gold work and classical themes.", community: "Mysore" },
+            { id: 47, title: "Tanjore Masterpiece", artistId: 14, artistName: "Traditional Artist", imageUrl: "/static/images/output2/Tanjore_painting/artphotos/Tanjore 3.jpg", description: "A magnificent Tanjore painting with rich colors and divine themes.", community: "Tanjore" },
+            { id: 48, title: "Miniature Masterpiece", artistId: 15, artistName: "Nainsukh", imageUrl: "/static/images/output2/Miniature_painting/artphotos/Miniature 3.jpg", description: "An exquisite miniature painting with fine details and royal themes.", community: "Mughal" },
+            { id: 49, title: "Rogan Masterpiece", artistId: 16, artistName: "Sumer Khatri", imageUrl: "/static/images/output2/Rogan_painting/artphotos/Rogan 3.jpg", description: "A beautiful Rogan painting with traditional geometric and floral patterns.", community: "Rogan" },
+            { id: 50, title: "Saura Masterpiece", artistId: 17, artistName: "Surendra Kumar", imageUrl: "/static/images/output2/Saura_painting/artphotos/Saura 3.jpg", description: "A stunning Saura painting with traditional tribal motifs and patterns.", community: "Saura" },
+            { id: 51, title: "Picchwai Masterpiece", artistId: 18, artistName: "Shyam Sunder Sharma", imageUrl: "/static/images/output2/Picchwai_painting/artphotos/Picchwai 3.jpg", description: "A magnificent Picchwai painting depicting divine Krishna pastimes.", community: "Picchwai" },
+            { id: 52, title: "Manjusha Masterpiece", artistId: 19, artistName: "Upendra Maharathi", imageUrl: "/static/images/output2/Manjusha_painting/artphotos/Manjusha 3.jpg", description: "A beautiful Manjusha painting with traditional Angika art style.", community: "Manjusha" },
+            { id: 53, title: "Tikuli Masterpiece", artistId: 20, artistName: "Traditional Artist", imageUrl: "/static/images/output2/Tikuli_painting/artphotos/Tikuli 3.jpg", description: "A stunning Tikuli painting with intricate lacquer and gold work.", community: "Tikuli" },
+            // Adding more images from existing art forms to create a more vibrant gallery
+            { id: 54, title: "Bhil Art Masterpiece", artistId: 10, artistName: "Bhuri Bai", imageUrl: "/static/output/output/Bhil painting/artphotos/Bhils art 1.jpg", description: "A masterful Bhil painting showcasing traditional tribal art with vibrant colors.", community: "Bhil" },
+            { id: 55, title: "Gond Art Masterpiece", artistId: 2, artistName: "Durgabai Vyam", imageUrl: "/static/output/output/Gond painting/artphotos/Gond Art(Madhy pradesh).webp", description: "A stunning Gond painting with intricate dot and line patterns.", community: "Gond" },
+            { id: 56, title: "Warli Art Masterpiece", artistId: 1, artistName: "Jivya Soma Mashe", imageUrl: "/static/output/output/Warli painting/artphotos/Warli.webp", description: "A beautiful Warli painting with traditional geometric patterns.", community: "Warli" },
+            { id: 57, title: "Madhubani Masterpiece", artistId: 3, artistName: "Mahasundari Devi", imageUrl: "/static/output/output/Madhubani painting/artphotos/Madhubani.webp", description: "A magnificent Madhubani painting with dense patterns and mythological themes.", community: "Mithila" },
+            { id: 58, title: "Pattachitra Masterpiece", artistId: 4, artistName: "Raghunath Mohapatra", imageUrl: "/static/output/output/Pattachitra/artphotos/Pattachitra.jpg", description: "A stunning Pattachitra scroll painting with intricate mythological narratives.", community: "Odisha" },
+            { id: 59, title: "Sohrai Masterpiece", artistId: 6, artistName: "Rukmani Devi", imageUrl: "/static/output/output/Sohrai painting/artphotos/Sohrai painting_Sohrai painting.jpg", description: "A beautiful Sohrai painting with traditional harvest motifs and layered pigments.", community: "Sohrai" },
+            { id: 60, title: "Phad Masterpiece", artistId: 7, artistName: "Kalyan Joshi", imageUrl: "/static/output/output/Phad painting/artphotos/Phad Painting.webp", description: "A magnificent Phad painting showcasing traditional narrative art.", community: "Joshi" },
+            { id: 61, title: "Kalamkari Masterpiece", artistId: 8, artistName: "Jonnalagadda Gurappa Chetty", imageUrl: "/static/output/output/Kalamkari/artphotos/Kalamkari.webp", description: "A stunning Kalamkari artwork with intricate details and natural dyes.", community: "Mullapudi" },
+            { id: 62, title: "Cheriyal Masterpiece", artistId: 9, artistName: "Nageshwar Varma", imageUrl: "/static/output/output/Cheriyal scroll painting/artphotos/Cheriyal Scroll Painting.webp", description: "A beautiful Cheriyal scroll painting with traditional narrative art.", community: "Cheriyal" }
         ];
+
+        // Function to get artist profile picture from output folder
+        function getArtistProfilePic(artistName) {
+            const artistImages = {
+                "Jivya Soma Mashe": "/static/output/output/Warli painting/artists/Jivya Soma Mashe_Jivya Soma Mashe.jpg",
+                "Jangarh Singh Shyam": "/static/output/output/Gond painting/artists/Jangarh Singh Shyam_Jangarh Singh Shyam.jpeg",
+                "Mahasundari Devi": "/static/output/output/Madhubani painting/artists/Mahasundari Devi_Mahasundari Devi.JPG",
+                "Raghunath Mohapatra": "/static/output/output/Pattachitra/artists/Padma_Vibhushan_Raghunath_Mohapatra.jpg",
+                "Durgabai Vyam": "/static/output/output/Gond painting/artists/Durgabai Vyam_Durgabai Vyam.jpg",
+                "Rukmani Devi": "/static/output/output/Sohrai painting/artists/Rukmani Devi.webp",
+                "Parvati Devi": "/static/output/output/Sohrai painting/artists/Parvati Devi.jpg",
+                "Kalyan Joshi": "/static/output/output/Phad painting/artists/Kalyan joshi.jpg",
+                "Gopal Joshi": "/static/output/output/Phad painting/artists/Gopal Joshi.avif",
+                "Jonnalagadda Gurappa Chetty": "/static/output/output/Kalamkari/artists/Jonnalagadda Gurappa Chetty.jpg",
+                "Nageshwar Varma": "/static/output/output/Cheriyal scroll painting/artists/Nageshwar Varma_Nageshwar Varma.jpg",
+                "Bhuri Bai": "/static/output/output/Bhil painting/artists/Bhuri Bai_Bhuri Bai.jpg",
+                // Adding new artists from output2 folder
+                "Ganpat Kharade": "/static/images/output2/Chitrakathi_painting/artists/Ganpat_Kharade/Ganpat_Kharade.jpg",
+                "Jamini Roy": "/static/images/output2/Kalighat_painting/artists/Jamini_Roy/Jamini_Roy.jpg",
+                "B.K.S. Varma": "/static/images/output2/Mysore_painting/artists/B.K.S._Varma/B.K.S._Varma.jpg",
+                "Traditional Artist": "https://placehold.co/150x150/1ABC9C/EAECEE?text=T.A.",
+                "Bichitr Mughal Painter": "/static/images/output2/Miniature_painting/artists/Bichitr_Mughal_Painter/Bichitr_Mughal_Painter.jpg",
+                "Abdul Gafur Khatri": "/static/images/output2/Rogan_painting/artists/Abdul_Gafur_Khatri/Abdul_Gafur_Khatri.jpg",
+                "Dilip Kumar": "/static/images/output2/Saura_painting/artists/Dilip_Kumar/Dilip_Kumar.jpg",
+                "Brij Mohan": "/static/images/output2/Picchwai_painting/artists/Brij_Mohan/Brij_Mohan.jpg",
+                "Bindeshwari Sharma": "/static/images/output2/Manjusha_painting/artists/Bindeshwari_Sharma/Bindeshwari_Sharma.jpg",
+                "Parashuram Gangawane": "/static/images/output2/Chitrakathi_painting/artists/Parashuram_Gangawane/Parashuram_Gangawane.jpg",
+                "Bhaskar Chitrakar": "/static/images/output2/Kalighat_painting/artists/Bhaskar_Chitrakar/Bhaskar_Chitrakar.jpg",
+                "Narasimha Murthy": "/static/images/output2/Mysore_painting/artists/Narasimha_Murthy/Narasimha_Murthy.jpg",
+                "Manohar Das": "/static/images/output2/Miniature_painting/artists/Manohar_Das/Manohar_Das.jpg",
+                "Mohammad Hanif Khatri": "/static/images/output2/Rogan_painting/artists/Mohammad_Hanif_Khatri/Mohammad_Hanif_Khatri.jpg",
+                "Muralidharan Swain": "/static/images/output2/Saura_painting/artists/Muralidharan_Swain/Muralidharan_Swain.jpg",
+                "Rajaram Sharma": "/static/images/output2/Picchwai_painting/artists/Rajaram_Sharma/Rajaram_Sharma.jpg",
+                "Kedar Nath Shah": "/static/images/output2/Manjusha_painting/artists/Kedar_Nath_Shah/Kedar_Nath_Shah.jpg",
+                "Subhash Gondhali": "/static/images/output2/Chitrakathi_painting/artists/Subhash_Gondhali/Subhash_Gondhali.jpg",
+                "Kalam Patua": "/static/images/output2/Kalighat_painting/artists/Kalam_Patua/Kalam_Patua.jpg",
+                "Sri Siddappa": "/static/images/output2/Mysore_painting/artists/Sri_Siddappa/Sri_Siddappa.jpg",
+                "Nainsukh": "/static/images/output2/Miniature_painting/artists/Nainsukh/Nainsukh.jpg",
+                "Sumer Khatri": "/static/images/output2/Rogan_painting/artists/Sumer_Khatri/Sumer_Khatri.jpg",
+                "Surendra Kumar": "/static/images/output2/Saura_painting/artists/Surendra_Kumar/Surendra_Kumar.jpg",
+                "Shyam Sunder Sharma": "/static/images/output2/Picchwai_painting/artists/Shyam_Sunder_Sharma/Shyam_Sunder_Sharma.jpg",
+                "Upendra Maharathi": "/static/images/output2/Manjusha_painting/artists/Upendra_Maharathi/Upendra_Maharathi.jpg"
+            };
+            
+            return artistImages[artistName] || `https://placehold.co/150x150/1ABC9C/EAECEE?text=${artistName.split(' ')[0][0]}.${artistName.split(' ')[1] ? artistName.split(' ')[1][0] : ''}.`;
+        }
 
         // Function to create artists data and determine verified status
         const createArtistsData = (artworks) => {
@@ -848,7 +899,7 @@
                         name: artwork.artistName,
                         community: artwork.community,
                         bio: "A talented artisan who contributes to India's rich folk art heritage. Their work is a testament to their skill and tradition.",
-                        profilePic: `https://placehold.co/150x150/1ABC9C/EAECEE?text=${artwork.artistName.split(' ')[0][0]}.${artwork.artistName.split(' ')[1] ? artwork.artistName.split(' ')[1][0] : ''}.`,
+                        profilePic: getArtistProfilePic(artwork.artistName),
                         videoPoster: `https://placehold.co/640x360/4A4A4A/EAECEE?text=Video+Preview`,
                         artworkCount: 0,
                         verified: false
@@ -871,29 +922,12 @@
         const allArtists = createArtistsData(allArtworks);
         const artistOfTheMonth = allArtists[Math.floor(Math.random() * allArtists.length)];
 
-        // --- User Profile Data (MOCK) ---
-        // Marked: Added mock user data and state
-        let loggedInUser = {
-            name: "Aarav Mehta",
-            email: "aarav.mehta@email.com",
-            bio: "Folk art enthusiast. Exploring India's tribal heritage.",
-            avatar: "https://placehold.co/100x100/4DB6AC/fff?text=AM"
-        };
 
         // --- DOM Elements & Navigation ---
         const appContainer = document.getElementById('app-container');
         const languageSwitcher = document.getElementById('language-switcher');
         const aiAssistantPanel = document.getElementById('ai-assistant-panel');
         const closeAiBtn = document.getElementById('close-ai-btn');
-        // Marked: Add profile modal elements
-        const profileIcon = document.getElementById('profile-icon');
-        const profileModal = document.getElementById('profile-modal');
-        const closeProfileModal = document.getElementById('close-profile-modal');
-        const profileName = document.getElementById('profile-name');
-        const profileEmail = document.getElementById('profile-email');
-        const profileBio = document.getElementById('profile-bio');
-        const profileAvatar = document.getElementById('profile-avatar');
-        const saveProfileBtn = document.getElementById('save-profile-btn');
 
         // --- Rendering Functions ---
 
@@ -949,9 +983,9 @@
             
             // Moved the carousel logic here to ensure elements are in the DOM before querying them
             const banners = [
-                { id: 1, imageUrl: "https://placehold.co/1200x400/FF5733/FFFFFF?text=Discover+Indian+Art", text: translations[language].discoverArtists },
-                { id: 2, imageUrl: "https://placehold.co/1200x400/33FF57/FFFFFF?text=Explore+Unique+Artworks", text: translations[language].exploreArtworks },
-                { id: 3, imageUrl: "https://placehold.co/1200x400/5733FF/FFFFFF?text=Join+Our+Community", text: translations[language].joinCommunity }
+                { id: 1, imageUrl: "/static/images/output2/Miniature_painting/artphotos/Miniature.jpg", text: translations[language].discoverArtists },
+                { id: 2, imageUrl: "/static/images/output2/Tanjore_painting/artphotos/Tanjore.jpg", text: translations[language].exploreArtworks },
+                { id: 3, imageUrl: "/static/images/output2/Picchwai_painting/artphotos/Picchwai.jpg", text: translations[language].joinCommunity }
             ];
             let activeIndex = 0;
             let interval;
@@ -991,9 +1025,9 @@
         
         function renderBanner() {
             const banners = [
-                { id: 1, imageUrl: "https://placehold.co/1200x400/FF5733/FFFFFF?text=Discover+Indian+Art", text: translations[language].discoverArtists },
-                { id: 2, imageUrl: "https://placehold.co/1200x400/33FF57/FFFFFF?text=Explore+Unique+Artworks", text: translations[language].exploreArtworks },
-                { id: 3, imageUrl: "https://placehold.co/1200x400/5733FF/FFFFFF?text=Join+Our+Community", text: translations[language].joinCommunity }
+                { id: 1, imageUrl: "/static/images/output2/Miniature_painting/artphotos/Miniature.jpg", text: translations[language].discoverArtists },
+                { id: 2, imageUrl: "/static/images/output2/Tanjore_painting/artphotos/Tanjore.jpg", text: translations[language].exploreArtworks },
+                { id: 3, imageUrl: "/static/images/output2/Picchwai_painting/artphotos/Picchwai.jpg", text: translations[language].joinCommunity }
             ];
             
             return `
@@ -1316,6 +1350,7 @@
             const artistsBtn = document.getElementById('artists-btn');
             const communityBtn = document.getElementById('community-btn');
             const exportBtn = document.getElementById('export-btn');
+            const accountBtn = document.getElementById('account-btn');
             const aiAssistantBtn = document.getElementById('ai-assistant-btn');
             const chatInput = document.getElementById('chat-input-field');
             const sendChatBtn = document.getElementById('send-chat-btn');
@@ -1325,6 +1360,7 @@
             artistsBtn.addEventListener('click', () => navigate('artists'));
             communityBtn.addEventListener('click', () => navigate('community'));
             exportBtn.addEventListener('click', () => openExportGuideModal());
+            accountBtn.addEventListener('click', () => window.location.href = '/account');
             aiAssistantBtn.addEventListener('click', () => toggleAIAssistant());
             closeAiBtn.addEventListener('click', () => toggleAIAssistant());
             languageSwitcher.addEventListener('change', (e) => {
@@ -1353,13 +1389,6 @@
                 displayMessage('bot', response.text);
             });
             
-            // Marked: Ensure profile modal closes on outside click
-            window.addEventListener('click', function(event) {
-                if (event.target === profileModal) {
-                    profileModal.classList.remove('open');
-                }
-            });
-
             // Initial render
             navigate('home');
             updateTranslations();

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - KalaKriti</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #E57373;
+            --secondary-color: #4DB6AC;
+            --accent-color: #FFB74D;
+            --background-color: #F8F5F1;
+            --text-color: #2D2D2D;
+            --light-text-color: #6A6A6A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            background-color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--background-color);
+        }
+
+        .nav-links a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #C64242;
+        }
+
+        .btn-secondary {
+            background-color: #D3D3D3;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #BDBDBD;
+        }
+
+        .search-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-header p {
+            color: var(--light-text-color);
+            font-size: 1.1rem;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input-group {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #D3D3D3;
+            background-color: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .search-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .results-section {
+            background-color: var(--background-color);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-count {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .result-item {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .artist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .artist-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .artist-info h4 {
+            margin-bottom: 0.25rem;
+            color: var(--text-color);
+        }
+
+        .artist-info p {
+            color: var(--light-text-color);
+            font-size: 0.875rem;
+        }
+
+        .verified-badge {
+            color: var(--secondary-color);
+            font-size: 1.25rem;
+            margin-left: 0.5rem;
+        }
+
+        .artwork-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .artwork-item p {
+            color: var(--light-text-color);
+            font-size: 0.875rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--light-text-color);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--light-text-color);
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .flash-messages {
+            margin-bottom: 1rem;
+        }
+
+        .flash-message {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flash-message.success {
+            background-color: #D4EDDA;
+            color: #155724;
+            border: 1px solid #C3E6CB;
+        }
+
+        .flash-message.danger {
+            background-color: #F8D7DA;
+            color: #721C24;
+            border: 1px solid #F5C6CB;
+        }
+
+        @media (max-width: 768px) {
+            .search-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .search-input-group {
+                min-width: auto;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">KalaKriti</div>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('account') }}">Account</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+                <a href="{{ url_for('search') }}" class="active">Search</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="search-container">
+            <div class="search-header">
+                <h1>Search Gallery</h1>
+                <p>Discover artists and artworks from India's rich folk art heritage</p>
+            </div>
+
+            <form class="search-form" id="searchForm">
+                <div class="search-input-group">
+                    <input type="text" 
+                           class="search-input" 
+                           id="searchQuery" 
+                           name="q" 
+                           value="{{ query }}" 
+                           placeholder="Search for artists, artworks, or art styles..."
+                           autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <div class="search-filters">
+                <button type="button" class="filter-btn {% if search_type == 'all' %}active{% endif %}" data-type="all">All</button>
+                <button type="button" class="filter-btn {% if search_type == 'artists' %}active{% endif %}" data-type="artists">Artists</button>
+                <button type="button" class="filter-btn {% if search_type == 'artworks' %}active{% endif %}" data-type="artworks">Artworks</button>
+            </div>
+
+            <div class="search-results" id="searchResults">
+                <div class="results-section">
+                    <h3>
+                        Artists
+                        <span class="results-count" id="artistsCount">{{ artists|length }}</span>
+                    </h3>
+                    <div id="artistsResults">
+                        {% if artists %}
+                            {% for artist in artists %}
+                                <div class="result-item artist-item">
+                                    <div class="artist-avatar">
+                                        {{ artist.name[0].upper() }}
+                                    </div>
+                                    <div class="artist-info">
+                                        <h4>
+                                            {{ artist.name }}
+                                            {% if artist.verified %}
+                                                <span class="verified-badge" title="Verified Artist">✓</span>
+                                            {% endif %}
+                                        </h4>
+                                        <p>{{ artist.community }} • {{ artist.artwork_count }} artworks</p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-results">
+                                <p>No artists found</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="results-section">
+                    <h3>
+                        Artworks
+                        <span class="results-count" id="artworksCount">{{ artworks|length }}</span>
+                    </h3>
+                    <div id="artworksResults">
+                        {% if artworks %}
+                            {% for artwork in artworks %}
+                                <div class="result-item artwork-item">
+                                    <h4>{{ artwork.title }}</h4>
+                                    <p>By {{ artwork.artist }} • {{ artwork.type }}</p>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-results">
+                                <p>No artworks found</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchForm = document.getElementById('searchForm');
+            const searchQuery = document.getElementById('searchQuery');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const searchResults = document.getElementById('searchResults');
+            const artistsResults = document.getElementById('artistsResults');
+            const artworksResults = document.getElementById('artworksResults');
+            const artistsCount = document.getElementById('artistsCount');
+            const artworksCount = document.getElementById('artworksCount');
+
+            let searchTimeout;
+
+            // Real-time search functionality
+            searchQuery.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    performSearch();
+                }, 300);
+            });
+
+            // Filter button functionality
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    performSearch();
+                });
+            });
+
+            // Form submission
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                performSearch();
+            });
+
+            function performSearch() {
+                const query = searchQuery.value.trim();
+                const activeFilter = document.querySelector('.filter-btn.active');
+                const searchType = activeFilter ? activeFilter.dataset.type : 'all';
+
+                // Show loading state
+                searchResults.innerHTML = `
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Searching...</p>
+                    </div>
+                `;
+
+                // Make API request
+                fetch(`/api/search?q=${encodeURIComponent(query)}&type=${searchType}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        displayResults(data);
+                    })
+                    .catch(error => {
+                        console.error('Search error:', error);
+                        searchResults.innerHTML = `
+                            <div class="no-results">
+                                <p>An error occurred while searching. Please try again.</p>
+                            </div>
+                        `;
+                    });
+            }
+
+            function displayResults(data) {
+                const { artists, artworks } = data;
+
+                // Update artists section
+                artistsCount.textContent = artists.length;
+                if (artists.length > 0) {
+                    artistsResults.innerHTML = artists.map(artist => `
+                        <div class="result-item artist-item">
+                            <div class="artist-avatar">
+                                ${artist.name[0].toUpperCase()}
+                            </div>
+                            <div class="artist-info">
+                                <h4>
+                                    ${artist.name}
+                                    ${artist.verified ? '<span class="verified-badge" title="Verified Artist">✓</span>' : ''}
+                                </h4>
+                                <p>${artist.community} • ${artist.artwork_count} artworks</p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    artistsResults.innerHTML = '<div class="no-results"><p>No artists found</p></div>';
+                }
+
+                // Update artworks section
+                artworksCount.textContent = artworks.length;
+                if (artworks.length > 0) {
+                    artworksResults.innerHTML = artworks.map(artwork => `
+                        <div class="result-item artwork-item">
+                            <h4>${artwork.title}</h4>
+                            <p>By ${artwork.artist} • ${artwork.type}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    artworksResults.innerHTML = '<div class="no-results"><p>No artworks found</p></div>';
+                }
+
+                // Restore the grid layout
+                searchResults.innerHTML = `
+                    <div class="results-section">
+                        <h3>
+                            Artists
+                            <span class="results-count" id="artistsCount">${artists.length}</span>
+                        </h3>
+                        <div id="artistsResults">
+                            ${artistsResults.innerHTML}
+                        </div>
+                    </div>
+                    <div class="results-section">
+                        <h3>
+                            Artworks
+                            <span class="results-count" id="artworksCount">${artworks.length}</span>
+                        </h3>
+                        <div id="artworksResults">
+                            ${artworksResults.innerHTML}
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

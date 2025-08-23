@@ -215,7 +215,138 @@ def forgot_password():
     # For GET request, just render the page
     return render_template('forgot_password.html')
 
+# --- New Account Section Routes ---
 
+@app.route('/account')
+@login_required
+def account():
+    """Account dashboard page"""
+    user = User.query.filter_by(email=session.get('email')).first()
+    return render_template('account.html', user=user)
+
+@app.route('/profile')
+@login_required
+def profile():
+    """User profile page"""
+    user = User.query.filter_by(email=session.get('email')).first()
+    return render_template('profile.html', user=user)
+
+@app.route('/profile/update', methods=['POST'])
+@login_required
+def update_profile():
+    """Update user profile information"""
+    user = User.query.filter_by(email=session.get('email')).first()
+    
+    if request.method == 'POST':
+        username = request.form.get('username')
+        email = request.form.get('email')
+        
+        # Check if username is already taken by another user
+        existing_user = User.query.filter_by(username=username).first()
+        if existing_user and existing_user.id != user.id:
+            flash('Username already taken.', 'danger')
+            return redirect(url_for('profile'))
+        
+        # Check if email is already taken by another user
+        existing_email = User.query.filter_by(email=email).first()
+        if existing_email and existing_email.id != user.id:
+            flash('Email already taken.', 'danger')
+            return redirect(url_for('profile'))
+        
+        user.username = username
+        user.email = email
+        db.session.commit()
+        
+        # Update session email if changed
+        session['email'] = email
+        
+        flash('Profile updated successfully!', 'success')
+        return redirect(url_for('profile'))
+    
+    return redirect(url_for('profile'))
+
+@app.route('/search')
+@login_required
+def search():
+    """Search page for artists and artworks"""
+    query = request.args.get('q', '')
+    search_type = request.args.get('type', 'all')  # all, artists, artworks
+    
+    # Mock data for search results
+    artists_data = [
+        {"id": 1, "name": "Jivya Soma Mashe", "community": "Warli", "artwork_count": 5, "verified": True},
+        {"id": 2, "name": "Jangarh Singh Shyam", "community": "Gond", "artwork_count": 8, "verified": True},
+        {"id": 3, "name": "Mahasundari Devi", "community": "Mithila", "artwork_count": 12, "verified": True},
+        {"id": 4, "name": "Raghunath Mohapatra", "community": "Odisha", "artwork_count": 6, "verified": True},
+        {"id": 5, "name": "Bhuri Bai", "community": "Bhil", "artwork_count": 4, "verified": False},
+    ]
+    
+    artworks_data = [
+        {"id": 1, "title": "Warli Painting", "artist": "Jivya Soma Mashe", "type": "Warli"},
+        {"id": 2, "title": "Gond Painting", "artist": "Jangarh Singh Shyam", "type": "Gond"},
+        {"id": 3, "title": "Madhubani (Mithila)", "artist": "Mahasundari Devi", "type": "Madhubani"},
+        {"id": 4, "title": "Pattachitra", "artist": "Raghunath Mohapatra", "type": "Pattachitra"},
+        {"id": 5, "title": "Bhil Painting", "artist": "Bhuri Bai", "type": "Bhil"},
+    ]
+    
+    # Filter results based on query
+    if query:
+        artists_data = [a for a in artists_data if query.lower() in a['name'].lower() or query.lower() in a['community'].lower()]
+        artworks_data = [a for a in artworks_data if query.lower() in a['title'].lower() or query.lower() in a['artist'].lower() or query.lower() in a['type'].lower()]
+    
+    # Filter by type if specified
+    if search_type == 'artists':
+        artworks_data = []
+    elif search_type == 'artworks':
+        artists_data = []
+    
+    return render_template('search.html', 
+                         query=query, 
+                         search_type=search_type,
+                         artists=artists_data, 
+                         artworks=artworks_data)
+
+@app.route('/api/search')
+@login_required
+def api_search():
+    """API endpoint for search functionality"""
+    query = request.args.get('q', '')
+    search_type = request.args.get('type', 'all')
+    
+    # Mock data for search results
+    artists_data = [
+        {"id": 1, "name": "Jivya Soma Mashe", "community": "Warli", "artwork_count": 5, "verified": True},
+        {"id": 2, "name": "Jangarh Singh Shyam", "community": "Gond", "artwork_count": 8, "verified": True},
+        {"id": 3, "name": "Mahasundari Devi", "community": "Mithila", "artwork_count": 12, "verified": True},
+        {"id": 4, "name": "Raghunath Mohapatra", "community": "Odisha", "artwork_count": 6, "verified": True},
+        {"id": 5, "name": "Bhuri Bai", "community": "Bhil", "artwork_count": 4, "verified": False},
+    ]
+    
+    artworks_data = [
+        {"id": 1, "title": "Warli Painting", "artist": "Jivya Soma Mashe", "type": "Warli"},
+        {"id": 2, "title": "Gond Painting", "artist": "Jangarh Singh Shyam", "type": "Gond"},
+        {"id": 3, "title": "Madhubani (Mithila)", "artist": "Mahasundari Devi", "type": "Madhubani"},
+        {"id": 4, "title": "Pattachitra", "artist": "Raghunath Mohapatra", "type": "Pattachitra"},
+        {"id": 5, "title": "Bhil Painting", "artist": "Bhuri Bai", "type": "Bhil"},
+    ]
+    
+    # Filter results based on query
+    if query:
+        artists_data = [a for a in artists_data if query.lower() in a['name'].lower() or query.lower() in a['community'].lower()]
+        artworks_data = [a for a in artworks_data if query.lower() in a['title'].lower() or query.lower() in a['artist'].lower() or query.lower() in a['type'].lower()]
+    
+    # Filter by type if specified
+    if search_type == 'artists':
+        artworks_data = []
+    elif search_type == 'artworks':
+        artists_data = []
+    
+    return jsonify({
+        'artists': artists_data,
+        'artworks': artworks_data,
+        'query': query,
+        'search_type': search_type
+    })
 
 @app.route('/logout')
 def logout():
@@ -227,6 +358,5 @@ with app.app_context():
     db.create_all()
     
 if __name__ == '__main__':
-    import os
     port = int(os.environ.get("PORT", 5000))  # Render sets $PORT
     app.run(host="0.0.0.0", port=port, debug=True)
